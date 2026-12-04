@@ -1,0 +1,299 @@
+%
+% 中文简历 LaTeX 模板
+% 基于 Academic CV LaTeX Template (Dubasi Pavan Kumar)
+%
+
+\documentclass[a4paper,11pt]{article}
+
+% === 中文支持 ===
+\usepackage[UTF8]{ctex}
+
+% Package imports
+\usepackage{latexsym}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{ragged2e}
+\usepackage[empty]{fullpage}
+\usepackage{wrapfig}
+\usepackage{lipsum}
+\usepackage{tabularx}
+\usepackage{titlesec}
+\usepackage{geometry}
+\usepackage{marvosym}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{multicol}
+\usepackage{graphicx}
+\usepackage[T1]{fontenc}
+\usepackage{fontawesome5}
+
+% Color definitions
+\definecolor{darkblue}{RGB}{0,0,139}
+
+% Page layout
+\setlength{\multicolsep}{0pt}
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\geometry{left=1.4cm, top=0.8cm, right=1.2cm, bottom=1cm}
+\setlength{\footskip}{5pt}
+
+% Hyperlink setup
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=darkblue,
+    filecolor=darkblue,
+    urlcolor=darkblue,
+}
+
+% Custom box settings
+\usepackage[most]{tcolorbox}
+\tcbset{
+    frame code={},
+    center title,
+    left=0pt,
+    right=0pt,
+    top=0pt,
+    bottom=0pt,
+    colback=gray!20,
+    colframe=white,
+    width=\dimexpr\textwidth\relax,
+    enlarge left by=-2mm,
+    boxsep=4pt,
+    arc=0pt,outer arc=0pt,
+}
+
+% URL style
+\urlstyle{same}
+
+% Text alignment
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Section formatting
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-7pt}]
+
+% Custom commands
+\newcommand{\resumeItem}[2]{
+  \item{
+    \textbf{#1}{\hspace{0.5mm}#2 \vspace{-0.5mm}}
+  }
+}
+
+\newcommand{\resumePOR}[3]{
+\vspace{0.5mm}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+        \textbf{#1}\hspace{0.3mm}#2 & \textit{\small{#3}}
+    \end{tabular*}
+    \vspace{-2mm}
+}
+
+\newcommand{\resumeSubheading}[4]{
+\vspace{0.5mm}\item
+    \begin{tabular*}{0.98\textwidth}[t]{l@{\extracolsep{\fill}}r}
+        \textbf{#1} & \textit{\footnotesize{#4}} \\
+        \textit{\footnotesize{#3}} &  \footnotesize{#2}\\
+    \end{tabular*}
+    \vspace{-2.4mm}
+}
+
+\newcommand{\resumeProject}[4]{
+\vspace{0.5mm}\item
+    \begin{tabular*}{0.98\textwidth}[t]{l@{\extracolsep{\fill}}r}
+        \textbf{#1} & \textit{\footnotesize{#3}} \\
+        \footnotesize{\textit{#2}} & \footnotesize{#4}
+    \end{tabular*}
+    \vspace{-2.4mm}
+}
+
+\newcommand{\resumeSubItem}[2]{\resumeItem{#1}{#2}\vspace{-4pt}}
+
+\renewcommand{\labelitemi}{$\vcenter{\hbox{\tiny$\bullet$}}$}
+\renewcommand{\labelitemii}{$\vcenter{\hbox{\tiny$\circ$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=*,labelsep=1mm]}
+\newcommand{\resumeHeadingSkillStart}{\begin{itemize}[leftmargin=*,itemsep=1.7mm, rightmargin=2ex]}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=*,labelsep=1mm,itemsep=0.5mm]}
+
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}\vspace{2mm}}
+\newcommand{\resumeHeadingSkillEnd}{\end{itemize}\vspace{-2mm}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-2mm}}
+\newcommand{\cvsection}[1]{%
+\vspace{2mm}
+\begin{tcolorbox}
+    \textbf{\large #1}
+\end{tcolorbox}
+    \vspace{-4mm}
+}
+
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}%
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}%
+\newcolumntype{C}{>{\centering\arraybackslash}X}%
+
+% Commands for icon sizing and positioning
+\newcommand{\socialicon}[1]{\raisebox{-0.05em}{\resizebox{!}{1em}{#1}}}
+\newcommand{\ieeeicon}[1]{\raisebox{-0.3em}{\resizebox{!}{1.3em}{#1}}}
+
+\begin{document}
+
+% Header
+\begin{center}
+    {\Huge\textbf{宋 林 轲}}
+\end{center}
+\vspace{-5mm}
+
+\begin{center}
+    \small{
+    \href{https://unik-lif.github.io/}{unik-lif.github.io} \quad | \quad
+    \socialicon{\faGithub} \href{https://github.com/Unik-lif}{Unik-lif} \quad | \quad
+    \socialicon{\faZhihu} \href{https://www.zhihu.com/people/slk0328/posts}{slk0328}
+    }
+\end{center}
+\vspace{-5mm}
+
+\begin{center}
+    \small{
+    +86-18511165662 \quad | \quad
+    \href{mailto:songlinke@iie.ac.cn}{songlinke@iie.ac.cn} \quad | \quad
+    中国，北京，100190
+    }
+\end{center}
+
+\vspace{-4mm}
+
+\section{\textbf{个人介绍}}
+\vspace{1mm}
+\small{
+中国科学院大学 / 信息工程研究所计算机系统方向博士研究生，工作涉及硬件 ISA、固件、Linux 内核与用户态。代表性工作包括 NACRE 原生机密容器，已完成 BOOM/FPGA 硬件移植，论文正在投稿；NestedSGX，在机密虚拟机内构建嵌套 Enclave，发表于 NDSS'25；LLM KV Cache 侧信道攻击，负责 GPU 噪声缓解、攻击设计与实现，TPR 达 \textbf{99\%}，发表于 TIFS'25。研究方向包括 OS 级隔离、虚拟化、沙盒、TEE、可扩展机密计算及 LLM Agent 基础设施。期望获得 Agent 系统、Agent 容器/沙盒管理、KV Cache 基础设施方向的实习机会。
+}
+\vspace{-2mm}
+
+\section{\textbf{教育背景}}
+\vspace{-0.4mm}
+\resumeSubHeadingListStart
+
+\resumeSubheading
+{中国科学院大学}{中国，北京}
+{}{}
+
+\resumeItemListStart
+  \item \textbf{计算机系统结构，博士研究生} \hfill \textit{2024年9月 -- 至今}
+
+  \small{信息工程研究所 \quad | \quad 导师: 侯锐 教授, 王文浩 教授}
+
+  \item \textbf{网络空间安全，硕士} \hfill \textit{2022年9月 -- 2024年7月}
+
+  \small{信息工程研究所 \quad | \quad 导师: 王文浩 教授 \quad | \quad GPA: 3.83/4.00}
+
+  \item \textbf{网络空间安全，学士} \hfill \textit{2018年9月 -- 2022年7月}
+
+  \small{导师: 王文浩 教授, 林东岱 教授 \quad | \quad GPA: 3.70 (6/20)}
+\resumeItemListEnd
+
+\resumeSubHeadingListEnd
+\vspace{-6mm}
+
+\section{\textbf{实习经历}}
+\vspace{-0.4mm}
+\resumeSubHeadingListStart
+\resumeSubheading
+  {jinghua.security}{}
+  {密态计算实习生}{2026 年 10 月 -- 11 月中旬}
+\resumeItemListStart
+  \item 参与 Kata Containers 机密容器的 Guest 镜像适配与 Kubernetes 部署验证，完成启动完整性检查及篡改拒绝测试。
+  \item 集成阿里云 KMS 与 KBS，支持应用凭据创建、Secret 读取和 vTKM 凭据保护。验证服务重启恢复与 Token 换发。
+\resumeItemListEnd
+\resumeSubHeadingListEnd
+\vspace{-6mm}
+
+\section{\textbf{研究项目}}
+\vspace{-0.4mm}
+\resumeSubHeadingListStart
+
+\resumeProject
+  {NACRE：RISC-V 原生机密容器}
+  {工具: C, Linux, OpenSBI, runc, QEMU, Spike, BOOM/FireSim}
+  {正在投稿}
+  {\href{https://github.com/NaTiveCoCo}{\textcolor{darkblue}{\faGithub}~代码} | \href{https://arxiv.org/abs/2609.03849}{\textcolor{darkblue}{\faFilePdf}~预印本} | \href{https://unik-lif.github.io/cv/nacre_poster_ccf_nss_2026.pdf}{\textcolor{darkblue}{\faImage}~海报}}
+\resumeItemListStart
+  \item \textbf{问题：}面向不可信宿主内核保护容器内存与执行状态，同时保留轻量启动、原生 Linux 进程与内存管理语义，降低虚拟机隔离引入的 Guest 内核开销。
+  \item \textbf{方案：}基于 RISC-V PMP、物理页位图和针对性 MMU 扩展，协同修改 Linux、OpenSBI 与容器运行时，使受保护容器仍作为普通进程运行，保留原生调度与动态内存分配。
+  \item \textbf{个人贡献：}独立完成 Spike/QEMU 原型及核心软件栈，涵盖自定义 ISA 建模、OpenSBI 集成、Linux 页分配、缺页处理与 RSS 计数等关键路径修改，以及 runc 运行时对接。链接中的预印本对应早期 QEMU 原型。
+  \item \textbf{硬件实现：}独立完成 \textbf{Medium BOOM v3} 上后续全部 RTL 修改、软硬件集成及 Spike/QEMU-RTL 语义对齐，并在 Alveo U280 上使用 FireSim 评测。\href{https://github.com/msuadOf}{Yifan Bai} 搭建含 Agent Mode 编程模型的初始硬件模型与 FireSim 环境。
+  \item \textbf{性能：}在所测 \texttt{llama.cpp} 推理与 GAPBS 图计算负载上，相对原生执行的运行时间开销低于 \textbf{1\%}；Memcached 在所测键值大小与客户端配置下保持原生吞吐量的 \textbf{88\%--93\%}。
+  \item \textbf{扩展性：}在 4~GiB 宿主上测试 1--128 个并发容器，每个容器持有 16~MiB 私有工作集；相对普通容器的匿名内存额外开销为 \textbf{1.17\%--1.44\%}。
+  \item \textbf{获奖：}获 \textbf{CCF-NSS 2026 优秀海报奖}，已获证书。
+\resumeItemListEnd
+
+\newpage
+\resumeProject
+  {LLM 侧信道攻击：KV Cache 时序泄露}
+  {工具: Python, SGLang, GPT-Cache, LLaMAFactory}
+  {}
+  {\href{https://github.com/Maxppddcsz/llm-sidechannel}{\textcolor{darkblue}{\faGithub}~代码} \quad \href{https://arxiv.org/pdf/2409.20002}{\textcolor{darkblue}{\faFilePdf}~论文} \quad \href{https://sites.google.com/view/early-bird-catches-the-leak}{\textcolor{darkblue}{\faGlobe}~demo} \quad \href{https://github.com/sgl-project/sglang/issues/1504}{\textcolor{darkblue}{SGLang~\#1504}}}
+\resumeItemListStart
+  \item \textbf{问题：}LLM 推理服务中的 KV Cache 复用产生时序侧信道：攻击者作为普通用户发送精心构造的请求时，若其输入与受害者在 GPU 显存中缓存的 prompt 存在重叠，即可观测到 TTFT（首 token 延迟）缩短，从而泄露受害者发送的内容。在 SGLang（前缀共享）和 GPT-Cache（语义相似度匹配）中均发现可利用。
+  \item \textbf{方案：}在 SGLang 中，使用 Llama 3.1 8B Instruct / 70B GPTQ INT4 时，仅多共享一个 token 即可产生可测量的延迟下降。设计了逐 token 恢复受害者 prompt 的方法——逐位猜测下一个 token，利用时序信号验证。单 token 时序差异极小且易被 GPU 电压/频率波动淹没，为此设计了拮抗电压与频率干扰的时序测量方法，TPR 达到 \textbf{99\%}。
+  \item \textbf{GPT-Cache 攻击：}发现了 GPT-Cache 中一种不同的攻击方式——表达接近但敏感信息一致的查询因语义相似度匹配触发 TTFT 加速，从而可推测有限集合内的隐私信息。
+  \item \textbf{防御：}提出更大粒度的 token 共享防御方案，扩展攻击者猜测空间，显著降低提取成功率。
+  \item \textbf{影响：}最早向 SGLang 项目报告 KV Cache 隐私风险的两个独立团队之一（另一团队来自字节跳动安全研究部，同一周报告）；于 2024 年 10 月 19 日在 SGLang 双周会上分享发现，获得团队关注与认可。
+  \item \textbf{发表：}投稿至 USENIX Security'25、ACM CCS'25；被 \textbf{TIFS'25} 接收（CCF-A 期刊）。
+\resumeItemListEnd
+
+\resumeProject
+  {NestedSGX：机密虚拟机内嵌套 Enclave}
+  {工具: Rust, C, Python, Linux 内核模块, Qemu, AMD SEV-SNP}
+  {}
+  {\href{https://github.com/NestedSGX/}{\textcolor{darkblue}{\faGithub}~代码} \quad \href{https://www.ndss-symposium.org/wp-content/uploads/2025-385-paper.pdf}{\textcolor{darkblue}{\faFilePdf}~论文}
+  }
+\resumeItemListStart
+  \item \textbf{问题：}机密虚拟机面临 Guest OS 中 TCB 过大的问题，存在可利用的攻击面。现有方案缺乏在机密虚拟机\emph{内部}建立可信 Enclave、同时将 Guest OS 排除在 TCB 之外的机制。
+  \item \textbf{方案：}利用 AMD SEV-SNP 的 VMPL（虚拟机特权级）机制，在机密虚拟机内部引入轻量级 hypervisor，对 Guest OS 进行降权——即使 Guest 内核被完全攻破也无法访问 Enclave 内存，大幅缩小 TCB。
+  \item \textbf{兼容性：}在 Occlum 和 Intel SGX SDK 基础上构建可信 Enclave 运行时，保持与现有 Intel SGX 生态的兼容性，无需修改的 SGX 应用可直接在嵌套 Enclave 中运行。
+  \item \textbf{工程实现：}修改 Linux 底层内核驱动；使用 Rust 撰写机密虚拟机内 hypervisor（\textbf{7,000+ 行代码}），处理 page fault、系统错误路径及跨特权级跳转（自定义 trampoline 机制）。
+  \item \textbf{认可：}获 \textbf{2 枚 Artifact Evaluation 徽章}；受星绽（Asterinas）社区邀请进行线上分享。\textbf{投稿至 ASPLOS'24、ACM CCS'24；被 NDSS'25 接收}（CCF-A 会议）。
+\resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+\section{\textbf{专利与论文} \hfill \textcolor{darkblue}{\scriptsize C=会议, J=期刊, P=专利, S=投稿中, T=学位论文}}
+\vspace{0.2mm}
+\small{
+\begin{enumerate}[leftmargin=*, labelsep=0.5em, align=left, widest={[\textbf{S.1}]}, itemindent=0em, label={\textbf{[\arabic*]}]}]
+\item[\textbf{[J.1]}] The Early Bird Catches the Leak: Unveiling Timing Side Channels in LLM Serving Systems.
+
+[\textbf{Linke Song}, Zixuan Pang], Wenhao Wang*, Zihao Wang, XiaoFeng Wang, Hongbo Chen, Wei Song, Yier Jin, Dan Meng, Rui Hou
+
+\textit{TIFS' 25}
+
+\item[\textbf{[C.1]}] The Road to Trust: Building Enclaves within Confidential VMs.
+
+Wenhao Wang, \textbf{Linke Song} (first student author), Benshan Mei, Shuang Liu, Shijun Zhao, Shoumeng Yan*, XiaoFeng Wang, Dan Meng, Rui Hou
+
+\textit{NDSS'25}
+
+\end{enumerate}
+}
+
+\section{\textbf{技能}}
+\vspace{-0.4mm}
+ \resumeHeadingSkillStart
+  \resumeSubItem{编程语言:}
+    {C, Rust, Python}
+  \resumeSubItem{工具:}
+    {Git, Docker, QEMU, Spike, OpenSBI, Linux Kernel}
+  \resumeSubItem{专业领域:}
+    {可信执行环境, 操作系统, 虚拟化, 容器}
+  \resumeSubItem{熟悉架构:}
+    {x86, RISC-V}
+  \resumeSubItem{自学经历:}
+    {\href{https://github.com/Unik-lif/course_notes}{\textcolor{darkblue}{course\_notes}} — 2022 年起系统性重建 CS 基础}
+ \resumeHeadingSkillEnd
+
+\end{document}
