@@ -170,7 +170,7 @@
 \section{\textbf{个人介绍}}
 \vspace{1mm}
 \small{
-中国科学院大学 / 信息工程研究所计算机系统方向博士研究生，工作涉及硬件 ISA、固件、Linux 内核与用户态。代表性工作包括 NACRE 原生机密容器，已完成 BOOM/FPGA 硬件移植，论文正在投稿；NestedSGX，在机密虚拟机内构建嵌套 Enclave，发表于 NDSS'25；LLM KV Cache 侧信道攻击，负责 GPU 噪声缓解、攻击设计与实现，TPR 达 \textbf{99\%}，发表于 TIFS'25。研究方向包括 OS 级隔离、虚拟化、沙盒、TEE、可扩展机密计算及 LLM Agent 基础设施。期望获得 Agent 系统、Agent 容器/沙盒管理、KV Cache 基础设施方向的实习机会。
+中国科学院大学 / 信息工程研究所计算机系统方向博士研究生，工作涉及硬件 ISA、固件、Linux 内核与用户态。代表性工作包括 NACRE 原生机密容器，已完成 Medium BOOM v3 / FPGA 原型与全栈评测，一作论文正在系统方向顶级会议投稿；NestedSGX，在机密虚拟机内构建嵌套 Enclave，发表于 NDSS'25；LLM KV Cache 侧信道攻击，负责 GPU 噪声缓解、攻击设计与实现，TPR 达 \textbf{99\%}，发表于 TIFS'25。研究方向包括 OS 级隔离、虚拟化、沙盒、TEE、可扩展机密计算及 LLM Agent 基础设施。期望获得 Agent 系统、Agent 容器/沙盒管理、KV Cache 基础设施方向的实习机会。
 }
 \vspace{-2mm}
 
@@ -218,17 +218,17 @@
 
 \resumeProject
   {NACRE：RISC-V 原生机密容器}
-  {工具: C, Linux, OpenSBI, runc, QEMU, Spike, BOOM/FireSim}
-  {正在投稿}
+  {工具: C, Linux 6.12, OpenSBI, runc, QEMU, Spike, BOOM/FireSim}
+  {顶级系统会议在投（一作）}
   {\href{https://github.com/NaTiveCoCo}{\textcolor{darkblue}{\faGithub}~代码} | \href{https://arxiv.org/abs/2609.03849}{\textcolor{darkblue}{\faFilePdf}~预印本} | \href{https://unik-lif.github.io/cv/nacre_poster_ccf_nss_2026.pdf}{\textcolor{darkblue}{\faImage}~海报}}
 \resumeItemListStart
-  \item \textbf{问题：}面向不可信宿主内核保护容器内存与执行状态，同时保留轻量启动、原生 Linux 进程与内存管理语义，降低虚拟机隔离引入的 Guest 内核开销。
-  \item \textbf{方案：}基于 RISC-V PMP、物理页位图和针对性 MMU 扩展，协同修改 Linux、OpenSBI 与容器运行时，使受保护容器仍作为普通进程运行，保留原生调度与动态内存分配。
-  \item \textbf{个人贡献：}独立完成 Spike/QEMU 原型及核心软件栈，涵盖自定义 ISA 建模、OpenSBI 集成、Linux 页分配、缺页处理与 RSS 计数等关键路径修改，以及 runc 运行时对接。链接中的预印本对应早期 QEMU 原型。
-  \item \textbf{硬件实现：}独立完成 \textbf{Medium BOOM v3} 上后续全部 RTL 修改、软硬件集成及 Spike/QEMU-RTL 语义对齐，并在 Alveo U280 上使用 FireSim 评测。\href{https://github.com/msuadOf}{Yifan Bai} 搭建含 Agent Mode 编程模型的初始硬件模型与 FireSim 环境。
-  \item \textbf{性能：}在所测 \texttt{llama.cpp} 推理与 GAPBS 图计算负载上，相对原生执行的运行时间开销低于 \textbf{1\%}；Memcached 在所测键值大小与客户端配置下保持原生吞吐量的 \textbf{88\%--93\%}。
-  \item \textbf{扩展性：}在 4~GiB 宿主上测试 1--128 个并发容器，每个容器持有 16~MiB 私有工作集；相对普通容器的匿名内存额外开销为 \textbf{1.17\%--1.44\%}。
-  \item \textbf{获奖：}获 \textbf{CCF-NSS 2026 优秀海报奖}，已获证书。
+  \item \textbf{问题：}面向不可信宿主内核保护容器内存与执行状态，同时保留轻量启动、原生 Linux 进程与内存管理语义，避免虚拟机隔离引入的 Guest 内核开销。
+  \item \textbf{方案：}设计 RISC-V 软硬件协同架构，结合同特权级硬件隔离服务中介、域标记 TLB 隔离、物理页访问控制与硬件强制的字节粒度临时 I/O 授权，常规服务委派无需高特权级陷入、TLB 刷新与 bounce-buffer 拷贝，同时保留原生 Linux 调度与动态内存管理。
+  \item \textbf{个人贡献：}独立完成 Spike/QEMU 原型及核心软件栈（OpenSBI 与服务中介软件 TCB 约 \textbf{15K LoC}；Linux 6.12 页分配、缺页、COW 与 RSS 计数等关键路径修改约 \textbf{5K LoC}；轻量 \texttt{runc} 对接）。链接中的预印本对应早期 QEMU 原型。
+  \item \textbf{硬件实现：}独立完成 \textbf{Medium BOOM v3} 上后续全部 RTL 修改、软硬件集成（核面积增幅 $\le$\textbf{3.3\%}）及 Spike/QEMU-RTL 语义对齐，并在 Alveo U280 上完成 FireSim 周期精确评测。\href{https://github.com/msuadOf}{Yifan Bai} 搭建含 Agent Mode 编程模型的初始硬件模型与 FireSim 环境。
+  \item \textbf{性能：}5 项计算与内存负载保持原生性能的 \textbf{94\%--99.5\%}（\texttt{llama.cpp} 推理与 GAPBS 开销低于 \textbf{1\%}）；Nginx、Memcached 与 Netperf 保持原生吞吐量的 \textbf{83\%--98\%}；pipe/Unix socket 批量传输保持约 \textbf{90\%} 原生带宽。
+  \item \textbf{扩展性与兼容性：}4~GiB 宿主上 1--128 并发容器（每容器 16~MiB 工作集）匿名内存额外开销 $<$\textbf{1.5\%}（1.17\%--1.44\%），\texttt{runc} 生命周期开销在 1.5\% 内；通过 $>$\textbf{90\%} 的 LTP 系统调用兼容性测试。
+  \item \textbf{认可：}获 \textbf{CCF-NSS 2026 优秀海报奖}；一作论文正在系统方向顶级会议投稿。
 \resumeItemListEnd
 
 \newpage
@@ -266,6 +266,12 @@
 \vspace{0.2mm}
 \small{
 \begin{enumerate}[leftmargin=*, labelsep=0.5em, align=left, widest={[\textbf{S.1}]}, itemindent=0em, label={\textbf{[\arabic*]}]}]
+\item[\textbf{[S.1]}] NACRE: Native Confidential Containers on RISC-V.
+
+\textbf{Linke Song} (first author), et al.
+
+\textit{系统方向顶级会议在投}
+
 \item[\textbf{[J.1]}] The Early Bird Catches the Leak: Unveiling Timing Side Channels in LLM Serving Systems.
 
 [\textbf{Linke Song}, Zixuan Pang], Wenhao Wang*, Zihao Wang, XiaoFeng Wang, Hongbo Chen, Wei Song, Yier Jin, Dan Meng, Rui Hou
@@ -287,7 +293,7 @@ Wenhao Wang, \textbf{Linke Song} (first student author), Benshan Mei, Shuang Liu
   \resumeSubItem{编程语言:}
     {C, Rust, Python}
   \resumeSubItem{工具:}
-    {Git, Docker, QEMU, Spike, OpenSBI, Linux Kernel}
+    {Git, Docker, runc, QEMU, Spike, OpenSBI, Linux Kernel, FireSim}
   \resumeSubItem{专业领域:}
     {可信执行环境, 操作系统, 虚拟化, 容器}
   \resumeSubItem{熟悉架构:}

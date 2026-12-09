@@ -188,7 +188,7 @@
 \section{\textbf{Profile}}
 \vspace{1mm}
 \small{
-PhD student in computer systems at UCAS / IIE, working across hardware ISA, firmware, Linux kernel internals, and userspace. Projects include NACRE (native confidential containers on RISC-V; BOOM/FPGA port completed; manuscript in submission), NestedSGX (nested enclaves within confidential VMs; NDSS'25), and an LLM KV-cache side-channel attack (GPU noise mitigation, attack design, and implementation; \textbf{99\% TPR}, TIFS'25). Research interests: OS-level isolation, virtualization, sandboxing, TEEs, scalable confidential computing, and LLM agent infrastructure. Seeking internship opportunities in agent systems, agent container/sandboxing, and KV cache infrastructure.
+PhD student in computer systems at UCAS / IIE, working across hardware ISA, firmware, Linux kernel internals, and userspace. Projects include NACRE (native confidential containers on RISC-V; Medium BOOM v3 / FPGA prototype completed; first-author manuscript under review at a top systems venue), NestedSGX (nested enclaves within confidential VMs; NDSS'25), and an LLM KV-cache side-channel attack (GPU noise mitigation, attack design, and implementation; \textbf{99\% TPR}, TIFS'25). Research interests: OS-level isolation, virtualization, sandboxing, TEEs, scalable confidential computing, and LLM agent infrastructure. Seeking internship opportunities in agent systems, agent container/sandboxing, and KV cache infrastructure.
 }
 \vspace{-2mm}
 
@@ -238,17 +238,17 @@ PhD student in computer systems at UCAS / IIE, working across hardware ISA, firm
 
 \resumeProject
   {NACRE: Native Confidential Containers on RISC-V}
-  {Tools: C, Linux, OpenSBI, runc, QEMU, Spike, BOOM/FireSim}
-  {In submission}
+  {Tools: C, Linux 6.12, OpenSBI, runc, QEMU, Spike, BOOM/FireSim}
+  {Under review (top systems venue)}
   {\href{https://github.com/NaTiveCoCo}{\textcolor{darkblue}{\faGithub}~code} | \href{https://arxiv.org/abs/2609.03849}{\textcolor{darkblue}{\faFilePdf}~preprint} | \href{https://unik-lif.github.io/cv/nacre_poster_ccf_nss_2026.pdf}{\textcolor{darkblue}{\faImage}~poster}}
 \resumeItemListStart
   \item \textbf{Problem:} Protect container memory and execution state from an untrusted host kernel while preserving lightweight startup and native Linux process and memory-management semantics, avoiding the guest-kernel footprint of VM-based isolation.
-  \item \textbf{Approach:} Built a RISC-V hardware-software container protection system using PMP, a physical-page bitmap, and targeted MMU extensions. Integrated Linux, OpenSBI, and the container runtime so protected containers remain ordinary processes with native scheduling and dynamic memory allocation.
-  \item \textbf{My contribution:} Independently developed the Spike/QEMU prototypes and core software stack: custom ISA modeling, OpenSBI integration, Linux page-allocation, page-fault and RSS-accounting changes, and runc integration. The linked preprint describes the earlier QEMU prototype.
-  \item \textbf{Hardware implementation:} Independently completed all subsequent RTL modifications and hardware-software integration on \textbf{Medium BOOM v3}, including Spike/QEMU-to-RTL semantic alignment and FireSim evaluation on Alveo U280. \href{https://github.com/msuadOf}{Yifan Bai} set up the initial hardware model with Agent Mode and the FireSim environment.
-  \item \textbf{Performance:} Under \textbf{1\% runtime overhead} on the evaluated \texttt{llama.cpp} inference and GAPBS graph workloads relative to native execution; Memcached sustains \textbf{88\%--93\% of native throughput} across the tested value sizes and client counts.
-  \item \textbf{Scaling:} Evaluated 1--128 concurrent containers on a 4~GiB host with 16~MiB private working sets per container; additional anonymous memory overhead is \textbf{1.17\%--1.44\%} relative to ordinary containers.
-  \item \textbf{Recognition:} Received the \textbf{Outstanding Poster Award at CCF-NSS 2026}; award certificate available.
+  \item \textbf{Approach:} Built a RISC-V hardware-software co-design combining a hardware-isolated, same-privilege service mediator with domain-tagged TLB isolation, physical-page access control, and hardware-enforced byte-granular I/O grants — avoiding higher-privilege traps, TLB flushes, and bounce-buffer copies while keeping native Linux scheduling and dynamic memory management.
+  \item \textbf{My contribution:} Independently developed the Spike/QEMU prototypes and core software stack ($\sim$15K LoC software TCB across OpenSBI and mediator; $\sim$5K LoC Linux 6.12 hooks for page allocation, faults, COW, and RSS accounting; minimal \texttt{runc} integration). Linked preprint describes the earlier QEMU prototype.
+  \item \textbf{Hardware implementation:} Independently completed all subsequent RTL modifications and integration on \textbf{Medium BOOM v3} ($\le$\textbf{3.3\%} core area overhead), including Spike/QEMU-to-RTL semantic alignment and FireSim evaluation on Alveo U280. \href{https://github.com/msuadOf}{Yifan Bai} set up the initial hardware model with Agent Mode and the FireSim environment.
+  \item \textbf{Performance:} Retains \textbf{94\%--99.5\%} of native performance across five compute/memory workloads ($<$\textbf{1\%} overhead on \texttt{llama.cpp} and GAPBS), \textbf{83\%--98\%} of native throughput on Nginx, Memcached, and Netperf, and $\sim$90\% native bandwidth on bulk pipe/Unix-socket transfers.
+  \item \textbf{Scaling \& Compatibility:} Evaluated 1--128 concurrent containers (16~MiB each) on a 4~GiB host with $<$\textbf{1.5\%} anonymous memory overhead (1.17\%--1.44\%) and within 1.5\% \texttt{runc} lifecycle overhead; passes $>$\textbf{90\%} of LTP syscall compatibility tests.
+  \item \textbf{Recognition:} \textbf{Outstanding Poster Award at CCF-NSS 2026}; first-author manuscript under review at a top systems venue.
 \resumeItemListEnd
 
 \newpage
@@ -286,6 +286,12 @@ PhD student in computer systems at UCAS / IIE, working across hardware ISA, firm
 \vspace{0.2mm}
 \small{
 \begin{enumerate}[leftmargin=*, labelsep=0.5em, align=left, widest={[\textbf{S.1}]}, itemindent=0em, label={\textbf{[\arabic*]}]}]
+\item[\textbf{[S.1]}] NACRE: Native Confidential Containers on RISC-V.
+
+\textbf{Linke Song} (first author), et al.
+
+\textit{Under review at a top systems venue}
+
 \item[\textbf{[J.1]}] The Early Bird Catches the Leak: Unveiling Timing Side Channels in LLM Serving Systems.
 
 
@@ -313,7 +319,7 @@ Wenhao Wang, \textbf{Linke Song} (first student author), Benshan Mei, Shuang Liu
   \resumeSubItem{Programming Languages:}
     {C, Rust, Python}
   \resumeSubItem{Tools:}
-    {Git, Docker, QEMU, Spike, OpenSBI, Linux Kernel}
+    {Git, Docker, runc, QEMU, Spike, OpenSBI, Linux Kernel, FireSim}
   \resumeSubItem{Specialized Area:}
     {Trusted Execution Environment, Operating System, Virtualization, Container}
   \resumeSubItem{Familiar Architecture:}

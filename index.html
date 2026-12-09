@@ -17,135 +17,210 @@
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
   :root {
-    --c0: #fff;
-    --c1: #f5f5f5;
-    --c2: #e8e8e8;
-    --c3: #bababa;
-    --c4: #777;
-    --c5: #333;
-    --c6: #111;
+    --paper: #fbfaf7;
+    --surface: #ffffff;
+    --surface-tint: #f4f2ec;
+    --ink: #171717;
+    --ink-soft: #43433f;
+    --muted: #767670;
+    --line: #dfded8;
+    --line-soft: #ecebe6;
     --accent: #2c3e6b;
+    --accent-soft: #eef2f8;
+    --green: #278565;
+    --green-soft: #edf7f3;
+    --amber-soft: #fbf5e8;
+    --amber-ink: #8a5a10;
+    --serif: Georgia, "Times New Roman", "Noto Serif SC", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans SC", sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
   }
 
+  html { scroll-behavior: smooth; }
+
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+    min-height: 100vh;
+    font-family: var(--sans);
     font-size: 15px;
-    line-height: 1.65;
-    color: var(--c6);
-    background: var(--c0);
+    line-height: 1.68;
+    color: var(--ink);
+    background: var(--paper);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
+  a { color: inherit; }
+
   /* ── Layout ── */
   .page {
-    max-width: 760px;
+    max-width: 820px;
     margin: 0 auto;
-    padding: 64px 32px 80px;
+    padding: 0 32px 84px;
   }
 
-  /* ── Navigation ── */
+  /* ── Top Navigation (aligned with Between Layers blog) ── */
   .site-nav {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 34px;
+    min-height: 76px;
+    margin-bottom: 44px;
+    border-bottom: 1px solid var(--line);
     font-size: 12.5px;
   }
   .site-nav .monogram {
-    color: var(--c4);
-    font-weight: 650;
-    letter-spacing: 0.08em;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 9px;
     text-decoration: none;
+  }
+  .site-nav .monogram strong {
+    font-family: var(--serif);
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .site-nav .monogram span {
+    color: var(--muted);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
   }
   .site-nav .links {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
   }
   .site-nav .links a {
-    color: var(--c4);
-    padding: 5px 9px;
+    color: var(--muted);
+    padding: 6px 10px;
     border-radius: 999px;
     text-decoration: none;
+    transition: background 140ms ease, color 140ms ease;
   }
   .site-nav .links a:hover {
-    color: var(--c6);
-    background: var(--c1);
+    color: var(--ink);
+    background: var(--line-soft);
   }
   .site-nav .links .blog-link {
-    color: var(--c0);
-    background: var(--c6);
-    padding: 6px 12px;
+    color: var(--surface);
+    background: var(--ink);
+    padding: 6px 13px;
+    font-weight: 500;
   }
   .site-nav .links .blog-link:hover {
-    color: var(--c0);
+    color: var(--surface);
     background: var(--accent);
   }
 
-  /* ── Header ── */
-  header {
+  /* ── Hero Header ── */
+  header.hero {
     display: flex;
     align-items: center;
     gap: 28px;
-    margin-bottom: 48px;
+    margin-bottom: 34px;
   }
-  header .photo {
+  header.hero .photo {
     flex-shrink: 0;
-    width: 90px;
-    height: 90px;
+    width: 100px;
+    height: 100px;
     border-radius: 50%;
     object-fit: cover;
     object-position: 50% 15%;
-    border: 2px solid var(--c2);
+    border: 2px solid var(--surface);
+    box-shadow: 0 0 0 1px var(--line), 0 8px 20px rgba(23, 23, 23, 0.06);
   }
-  header h1 {
-    font-size: 27px;
-    font-weight: 620;
-    letter-spacing: -0.02em;
-    color: var(--c6);
-    margin-bottom: 4px;
+  header.hero h1 {
+    font-family: var(--serif);
+    font-size: 34px;
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+    margin-bottom: 6px;
   }
-  header .role {
+  header.hero .role {
     font-size: 15px;
-    font-weight: 450;
-    color: var(--c5);
+    font-weight: 500;
+    color: var(--ink-soft);
     margin-bottom: 2px;
   }
-  header .affil {
-    font-size: 14px;
-    color: var(--c4);
+  header.hero .affil {
+    font-size: 13.5px;
+    color: var(--muted);
   }
-  header .meta {
+  .hero-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px 16px;
-    margin-top: 10px;
-    font-size: 13.5px;
-    color: var(--c4);
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
   }
-  header .meta a {
-    color: var(--c5);
+  .btn-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 550;
     text-decoration: none;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    transition: border-color 140ms ease, background 140ms ease, color 140ms ease, transform 140ms ease;
   }
-  header .meta a:hover {
+  .btn-pill:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-1px);
+  }
+  .btn-pill.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--surface);
+  }
+  .btn-pill.primary:hover {
+    background: #1f2e54;
+    border-color: #1f2e54;
+    color: var(--surface);
+  }
+  .hero-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 14px;
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .hero-links a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .hero-links a:hover {
     color: var(--accent);
     text-decoration: underline;
     text-underline-offset: 3px;
     text-decoration-thickness: 1px;
   }
-  header .meta .sep { color: var(--c3); user-select: none; }
+  .hero-links .sep { color: var(--line); user-select: none; }
 
-  /* ── Featured blog ── */
+  /* ── Featured Blog Banner ── */
   .blog-feature {
     position: relative;
     display: block;
     overflow: hidden;
-    margin: -10px 0 42px;
-    padding: 25px 72px 24px 26px;
-    color: var(--c0);
-    background: var(--c6);
-    border-radius: 8px;
+    margin: 0 0 42px;
+    padding: 24px 68px 23px 26px;
+    color: var(--surface);
+    background: var(--ink);
+    border-radius: 10px;
     text-decoration: none;
     transition: transform 160ms ease, background 160ms ease;
   }
@@ -154,9 +229,9 @@
     position: absolute;
     top: 22px;
     right: 24px;
-    font-size: 24px;
+    font-size: 23px;
     font-weight: 300;
-    color: var(--c3);
+    color: #9e9e98;
     transition: transform 160ms ease, color 160ms ease;
   }
   .blog-feature:hover {
@@ -164,15 +239,15 @@
     transform: translateY(-2px);
   }
   .blog-feature:hover::after {
-    color: var(--c0);
+    color: var(--surface);
     transform: translate(2px, -2px);
   }
   .blog-feature .eyebrow {
     display: flex;
     align-items: center;
     gap: 8px;
-    margin-bottom: 10px;
-    color: var(--c3);
+    margin-bottom: 9px;
+    color: #b4b4ae;
     font-size: 10.5px;
     font-weight: 650;
     letter-spacing: 0.12em;
@@ -183,143 +258,223 @@
     height: 6px;
     border-radius: 50%;
     background: #7ee2b8;
-    box-shadow: 0 0 0 4px rgba(126, 226, 184, 0.12);
+    box-shadow: 0 0 0 4px rgba(126, 226, 184, 0.14);
   }
   .blog-feature h2 {
-    margin-bottom: 7px;
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 24px;
+    margin: 0 0 6px;
+    padding: 0;
+    border: none;
+    font-family: var(--serif);
+    font-size: 23px;
     font-weight: 500;
     line-height: 1.28;
     letter-spacing: -0.015em;
+    text-transform: none;
+    color: var(--surface);
   }
   .blog-feature p {
-    max-width: 560px;
-    color: var(--c3);
+    max-width: 580px;
+    color: #c8c8c2;
     font-size: 13.5px;
     line-height: 1.65;
   }
 
   /* ── Sections ── */
   section {
-    margin-bottom: 38px;
+    margin-bottom: 44px;
+  }
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 20px;
   }
   section h2 {
-    font-size: 13px;
-    font-weight: 580;
-    letter-spacing: 0.07em;
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+  .sec-kicker {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
     text-transform: uppercase;
-    color: var(--c4);
-    padding-bottom: 8px;
-    border-bottom: 1px solid var(--c2);
-    margin-bottom: 18px;
   }
 
   /* ── About ── */
-  .about p {
-    font-size: 14.5px;
-    color: var(--c5);
-    max-width: 620px;
+  .about .bio {
+    font-size: 14.8px;
+    color: var(--ink-soft);
+    line-height: 1.75;
+    margin-bottom: 16px;
   }
-  .about ul {
-    list-style: none;
-    margin: 8px 0 12px;
-  }
-  .about ul li {
-    position: relative;
-    padding-left: 16px;
-    font-size: 14px;
-    color: var(--c5);
-    line-height: 1.7;
-  }
-  .about ul li::before {
-    content: "—";
-    position: absolute;
-    left: 0;
-    color: var(--c3);
-  }
-  .about a, .detail a {
-    color: var(--c5);
+  .about a, .detail a, .proj a {
+    color: var(--accent);
     text-decoration: underline;
     text-underline-offset: 3px;
     text-decoration-thickness: 1px;
-    text-decoration-color: var(--c3);
+    text-decoration-color: rgba(44, 62, 107, 0.35);
   }
-  .about a:hover, .detail a:hover {
-    color: var(--accent);
+  .about a:hover, .detail a:hover, .proj a:hover {
     text-decoration-color: var(--accent);
   }
 
-  /* ── Education ── */
-  .edu-row {
+  /* Seeking internship status strip */
+  .status-banner {
     display: flex;
     align-items: flex-start;
-    gap: 10px;
-    margin-bottom: 14px;
+    gap: 12px;
+    padding: 13px 16px;
+    margin: 18px 0 22px;
+    background: var(--green-soft);
+    border: 1px solid rgba(39, 133, 101, 0.22);
+    border-radius: 8px;
+    font-size: 13.8px;
+    line-height: 1.6;
+    color: var(--ink-soft);
   }
-  .edu-row:last-child { margin-bottom: 0; }
+  .status-banner .status-dot {
+    flex-shrink: 0;
+    width: 8px;
+    height: 8px;
+    margin-top: 7px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 0 4px rgba(39, 133, 101, 0.16);
+  }
+  .status-banner strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  /* Chinese personal note inset */
+  .zh-note {
+    padding: 18px 22px;
+    background: var(--surface-tint);
+    border-left: 2px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    color: var(--ink-soft);
+    font-size: 14px;
+    line-height: 1.85;
+  }
+  .zh-note-label {
+    font-size: 11px;
+    font-weight: 650;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .zh-note p {
+    margin-bottom: 11px;
+  }
+  .zh-note p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* ── Education, Work, Teaching rows ── */
+  .edu-row, .exp-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding-bottom: 16px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .edu-row:last-child, .exp-row:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
   .edu-logo {
-    width: 36px;
-    height: 36px;
-    border-radius: 4px;
+    width: 38px;
+    height: 38px;
+    padding: 3px;
+    background: var(--surface);
+    border: 1px solid var(--line-soft);
+    border-radius: 6px;
     object-fit: contain;
     flex-shrink: 0;
     margin-top: 2px;
   }
-  .edu-body {
+  .edu-body, .exp-body {
     flex: 1;
+    min-width: 0;
     font-size: 14px;
   }
-  .edu-body .deg {
-    font-weight: 550;
-    color: var(--c6);
-  }
-  .edu-body .detail {
-    font-size: 13px;
-    color: var(--c4);
-    margin-top: 1px;
-  }
-  .edu-date {
-    font-size: 13px;
-    color: var(--c4);
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-    flex-shrink: 0;
-    text-align: right;
-  }
-
-  /* ── Work experience ── */
-  .work-head {
+  .row-head {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
     flex-wrap: wrap;
     gap: 4px 16px;
   }
-  .work-head h3 {
-    font-size: 14px;
-    font-weight: 550;
-    color: var(--c6);
+  .row-title {
+    font-weight: 600;
+    font-size: 14.5px;
+    color: var(--ink);
   }
-  .work-date, .work-detail {
+  .row-date {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .row-sub {
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    margin-top: 2px;
+  }
+  .detail {
     font-size: 13px;
-    color: var(--c4);
+    color: var(--muted);
+    margin-top: 2px;
   }
-  .work-date { font-variant-numeric: tabular-nums; }
-  .work-role {
-    font-size: 14px;
-    color: var(--c5);
-    margin-top: 1px;
+  .exp-bullets {
+    list-style: none;
+    margin-top: 8px;
   }
-  .work-detail { margin-top: 1px; }
+  .exp-bullets li {
+    position: relative;
+    padding-left: 15px;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    line-height: 1.62;
+    margin-bottom: 4px;
+  }
+  .exp-bullets li:last-child { margin-bottom: 0; }
+  .exp-bullets li::before {
+    content: "▸";
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-size: 10px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
 
-  /* ── Projects ── */
+  /* ── Research Projects ── */
   .proj {
-    background: var(--c1);
-    border: 1px solid var(--c2);
-    border-radius: 6px;
-    padding: 18px 20px 16px;
-    margin-bottom: 14px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 22px 24px 20px;
+    margin-bottom: 18px;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+  }
+  .proj:hover {
+    border-color: #cbc9c0;
+    box-shadow: 0 6px 22px rgba(23, 23, 23, 0.04);
+  }
+  .proj.flagship {
+    border-top: 3px solid var(--accent);
   }
   .proj:last-child { margin-bottom: 0; }
   .proj-head {
@@ -327,44 +482,108 @@
     justify-content: space-between;
     align-items: baseline;
     flex-wrap: wrap;
-    gap: 4px 12px;
-    margin-bottom: 6px;
+    gap: 6px 14px;
+    margin-bottom: 8px;
   }
   .proj-head .name {
+    font-family: var(--serif);
     font-weight: 600;
-    font-size: 15px;
-    color: var(--c6);
+    font-size: 17.5px;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .proj-head .right-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
   }
   .proj-head .date {
-    font-size: 12.5px;
-    color: var(--c4);
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
     font-variant-numeric: tabular-nums;
   }
-  .proj-head .role-badge {
-    font-size: 10.5px;
-    font-weight: 520;
-    padding: 1px 7px;
-    border-radius: 10px;
-    background: var(--c1);
-    color: var(--c4);
-    border: 1px solid var(--c2);
-    margin-left: 6px;
-    vertical-align: middle;
-  }
-  .proj-meta {
-    font-size: 12.5px;
-    color: var(--c4);
-    margin-bottom: 10px;
-  }
-  .proj-meta a {
-    color: var(--c5);
-    text-decoration: none;
-    border-bottom: 1px solid var(--c3);
-  }
-  .proj-meta a:hover {
+  .status-pill {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--accent-soft);
     color: var(--accent);
-    border-color: var(--accent);
+    letter-spacing: 0.01em;
   }
+  .status-pill.published {
+    background: var(--surface-tint);
+    color: var(--ink-soft);
+  }
+
+  .proj-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 14px;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .proj-stack {
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .proj-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .proj-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--ink-soft);
+    font-size: 12px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: border-color 140ms ease, color 140ms ease, background 140ms ease;
+  }
+  .proj-links a:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--surface);
+  }
+
+  /* Flagship key metrics strip */
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .metric-box {
+    padding: 10px 12px;
+    background: var(--paper);
+    border: 1px solid var(--line-soft);
+    border-radius: 7px;
+  }
+  .metric-val {
+    font-family: var(--mono);
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1.25;
+  }
+  .metric-lbl {
+    font-size: 11.5px;
+    color: var(--muted);
+    line-height: 1.35;
+    margin-top: 3px;
+  }
+
   .proj ul {
     list-style: none;
   }
@@ -372,9 +591,9 @@
     position: relative;
     padding-left: 15px;
     font-size: 13.5px;
-    color: var(--c5);
-    line-height: 1.6;
-    margin-bottom: 5px;
+    color: var(--ink-soft);
+    line-height: 1.65;
+    margin-bottom: 6px;
   }
   .proj ul li:last-child { margin-bottom: 0; }
   .proj ul li::before {
@@ -383,95 +602,177 @@
     left: 0;
     top: 0;
     font-size: 10px;
-    color: var(--c3);
-    line-height: 1.65;
+    color: var(--muted);
+    line-height: 1.75;
+  }
+  .proj ul li strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .proj code {
+    font-family: var(--mono);
+    font-size: 12.2px;
+    padding: 1px 4px;
+    border-radius: 4px;
+    background: var(--surface-tint);
+    color: var(--ink);
   }
 
   /* ── Publications ── */
   .pub {
-    margin-bottom: 16px;
-    padding-bottom: 16px;
-    border-bottom: 1px solid var(--c2);
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    gap: 16px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--line-soft);
   }
+  .pub:first-of-type { padding-top: 2px; }
   .pub:last-child {
-    margin-bottom: 0;
     padding-bottom: 0;
     border-bottom: none;
   }
+  .pub-id {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 650;
+    color: var(--muted);
+    padding-top: 2px;
+  }
+  .pub-id.submission {
+    color: var(--accent);
+  }
   .pub .title {
-    font-weight: 580;
-    font-size: 14.5px;
-    color: var(--c6);
-    margin-bottom: 2px;
+    font-weight: 600;
+    font-size: 14.8px;
+    color: var(--ink);
+    line-height: 1.45;
+    margin-bottom: 3px;
   }
   .pub .authors {
     font-size: 13px;
-    color: var(--c4);
-    line-height: 1.5;
+    color: var(--muted);
+    line-height: 1.55;
   }
   .pub .authors .me {
-    font-weight: 540;
-    color: var(--c5);
+    font-weight: 600;
+    color: var(--ink);
   }
   .pub .venue {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 8px;
     font-size: 12.5px;
-    font-style: italic;
-    color: var(--c4);
-    margin-top: 2px;
+    color: var(--ink-soft);
+    margin-top: 5px;
   }
-  .pub .badge {
-    display: inline-block;
+  .pub .venue em {
+    font-style: italic;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
     font-size: 11px;
     font-style: normal;
-    font-weight: 540;
+    font-weight: 600;
     padding: 1px 8px;
-    border-radius: 10px;
-    background: var(--c2);
-    color: var(--c5);
-    margin-left: 6px;
-    vertical-align: middle;
+    border-radius: 999px;
+    background: var(--surface-tint);
+    color: var(--ink-soft);
+    border: 1px solid var(--line-soft);
+  }
+  .badge.review {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: rgba(44, 62, 107, 0.2);
+  }
+  .badge.award {
+    background: var(--amber-soft);
+    color: var(--amber-ink);
+    border-color: rgba(138, 90, 16, 0.2);
+  }
+  .pub .pdf-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    color: var(--accent);
+    text-decoration: none;
+    padding: 1px 7px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .pub .pdf-link:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
   }
 
   /* ── Skills ── */
-  .skill-group {
-    margin-bottom: 10px;
-    font-size: 13.5px;
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 145px minmax(0, 1fr);
+    gap: 12px 18px;
+    align-items: baseline;
   }
-  .skill-group:last-child { margin-bottom: 0; }
-  .skill-group .label {
-    display: inline-block;
-    width: 160px;
-    color: var(--c6);
-    font-weight: 520;
+  .skill-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
   }
-  .skill-group .val {
-    color: var(--c4);
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .skill-tag {
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    padding: 2px 10px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 999px;
   }
 
   /* ── Footer ── */
   footer {
-    margin-top: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 52px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
     font-size: 12px;
-    color: var(--c3);
-  }
-  .credit {
-    font-size: 11px;
-    color: var(--c3);
+    color: var(--muted);
   }
 
   /* ── Responsive ── */
+  @media (max-width: 720px) {
+    .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
   @media (max-width: 640px) {
-    .page { padding: 36px 18px 56px; }
-    .site-nav { margin-bottom: 28px; }
+    .page { padding: 0 18px 60px; }
+    .site-nav { min-height: 64px; margin-bottom: 30px; }
+    .site-nav .monogram span { display: none; }
     .site-nav .links a:not(.blog-link) { display: none; }
-    header { flex-direction: column; align-items: flex-start; gap: 16px; }
-    header .photo { width: 72px; height: 72px; }
-    .blog-feature { margin-top: 0; padding: 22px 54px 21px 21px; }
-    .blog-feature h2 { font-size: 21px; }
-    .edu-row { flex-wrap: wrap; gap: 6px; }
-    .edu-date { text-align: left; }
-    .edu-logo { width: 28px; height: 28px; }
-    .skill-group .label { display: block; width: auto; margin-bottom: 0; }
+    header.hero { flex-direction: column; align-items: flex-start; gap: 16px; }
+    header.hero .photo { width: 82px; height: 82px; }
+    header.hero h1 { font-size: 29px; }
+    .blog-feature { padding: 20px 48px 20px 20px; }
+    .blog-feature h2 { font-size: 20px; }
+    .proj { padding: 18px 18px 16px; }
+    .pub { grid-template-columns: 1fr; gap: 4px; }
+    .skills-grid { grid-template-columns: 1fr; gap: 6px; }
+    .skill-tags { margin-bottom: 8px; }
+    .edu-logo { width: 32px; height: 32px; }
+    footer { flex-direction: column; align-items: flex-start; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; }
   }
 </style>
 </head>
@@ -479,36 +780,39 @@
 <div class="page">
 
   <nav class="site-nav" aria-label="Primary navigation">
-    <a class="monogram" href="index.html" aria-label="Linke Song home">LS</a>
+    <a class="monogram" href="index.html" aria-label="Linke Song home">
+      <strong>Linke Song</strong>
+      <span>Systems · Security</span>
+    </a>
     <div class="links">
+      <a href="#work-experience">Experience</a>
       <a href="#research">Research</a>
       <a href="#publications">Publications</a>
       <a class="blog-link" href="blog/">Blog <span aria-hidden="true">↗</span></a>
     </div>
   </nav>
 
-  <!-- ═══════ Header ═══════ -->
-  <header>
+  <!-- ═══════ Hero Header ═══════ -->
+  <header class="hero">
     <img class="photo" src="images/avatar.webp" alt="Linke Song">
     <div>
       <h1>Linke Song</h1>
       <div class="role">PhD Student in Computer Systems Organization</div>
-      <div class="affil">Institute of Information Engineering, University of Chinese Academy of Sciences</div>
-      <div class="meta">
-      Beijing, China
-      <span class="sep">·</span>
-      <a href="mailto:songlinke@iie.ac.cn">songlinke@iie.ac.cn</a>
-      <span class="sep">·</span>
-      <a href="https://github.com/Unik-lif">GitHub</a>
-      <span class="sep">·</span>
-      <a href="https://www.zhihu.com/people/slk0328/posts">Zhihu</a>
-      <span class="sep">·</span>
-      <a href="blog/">Blog</a>
-      <span class="sep">·</span>
-      <a href="cv/main.pdf">CV (EN)</a>
-      <span class="sep">·</span>
-      <a href="cv/main_cn.pdf">CV (中文)</a>
-    </div>
+      <div class="affil">Institute of Information Engineering, University of Chinese Academy of Sciences · Beijing, China</div>
+      <div class="hero-actions">
+        <a class="btn-pill primary" href="cv/main.pdf"><i class="far fa-file-pdf"></i> CV (EN)</a>
+        <a class="btn-pill" href="cv/main_cn.pdf"><i class="far fa-file-pdf"></i> CV (中文)</a>
+        <a class="btn-pill" href="mailto:songlinke@iie.ac.cn"><i class="far fa-envelope"></i> Email</a>
+      </div>
+      <div class="hero-links">
+        <a href="https://github.com/Unik-lif"><i class="fab fa-github"></i> GitHub</a>
+        <span class="sep">·</span>
+        <a href="https://www.zhihu.com/people/slk0328/posts">Zhihu</a>
+        <span class="sep">·</span>
+        <a href="blog/">Between Layers (Blog)</a>
+        <span class="sep">·</span>
+        <a href="https://github.com/Unik-lif/course_notes">CS Self-Study</a>
+      </div>
     </div>
   </header>
 
@@ -520,31 +824,34 @@
 
   <!-- ═══════ About ═══════ -->
   <section class="about">
-    <p>
+    <p class="bio">
       PhD student in computer systems at UCAS / IIE, working under
       <a href="http://hourui-arch.net/">Prof.&nbsp;Rui&nbsp;Hou</a> and
       <a href="https://heartever.github.io/">Prof.&nbsp;Wenhao&nbsp;Wang</a>.
       My work spans hardware ISA, firmware, Linux kernel internals, and userspace.
-      Projects include NACRE (native confidential containers on RISC-V;
-      independently developed Spike/QEMU prototypes and subsequent hardware modifications;
-      Medium BOOM v3 / FPGA implementation completed; manuscript in submission),
-      NestedSGX (nested enclaves within confidential VMs; NDSS'25), and an LLM KV-cache side-channel
-      attack (led GPU noise mitigation, attack design, and implementation;
-      <strong>99% TPR</strong>, TIFS'25).
+      Projects include <strong>NACRE</strong> (native confidential containers on RISC-V;
+      independently developed Spike/QEMU prototypes, core system software stack,
+      and subsequent Medium BOOM v3 / FPGA hardware modifications;
+      first-author manuscript under review at a top systems venue),
+      <strong>NestedSGX</strong> (nested enclaves within confidential VMs; NDSS'25), and an
+      <strong>LLM KV-cache side-channel attack</strong> (led GPU noise mitigation, attack design,
+      and implementation; <strong>99% TPR</strong>, TIFS'25).
       Research interests: OS-level isolation, virtualization, sandboxing, TEEs,
       scalable confidential computing, and LLM agent infrastructure (container-based
       sandboxing, KV cache security, privacy-preserving inference).
-      <a href="https://github.com/Unik-lif/course_notes">CS self-study</a>.
     </p>
-    <p>
-      <strong>Seeking internship opportunities in agent systems, agent
-      container/sandboxing, and KV cache infrastructure.</strong>
-    </p>
-    <p>
-      <strong>I am currently seeking relevant internship opportunities. If any of this
-      resonates, I would be glad to connect — thank you! &#x1F64F;</strong>
-    </p>
-    <div lang="zh-CN">
+
+    <div class="status-banner" role="note">
+      <span class="status-dot" aria-hidden="true"></span>
+      <div>
+        <strong>Seeking internship opportunities</strong> in agent systems, agent container/sandboxing,
+        and KV cache infrastructure. If any of this resonates, I would be glad to connect via
+        <a href="mailto:songlinke@iie.ac.cn">email</a> — thank you! &#x1F64F;
+      </div>
+    </div>
+
+    <div class="zh-note" lang="zh-CN">
+      <div class="zh-note-label">关于我 · Personal Note</div>
       <p>
         我是宋林轲，在读的 persistent head damage 一名，目前的状态是：I need a doctor。
         兴趣主要是兴趣使然，玩过的东西不少，总体上样样通、样样松，只有弹琴和跑步还算长期在线。
@@ -566,101 +873,76 @@
     </div>
   </section>
 
-  <!-- ═══════ Education ═══════ -->
-  <section>
-    <h2>Education</h2>
-    <div class="edu-list">
-      <div class="edu-row">
-        <img class="edu-logo" src="images/iie-logo.png" alt="IIE">
-        <div class="edu-body">
-          <div class="deg">PhD, Computer Systems Organization</div>
-          <div class="detail">University of Chinese Academy of Sciences, Institute of Information Engineering</div>
-          <div class="detail">Transferred from master's track · Advisor: <a href="http://hourui-arch.net/">Prof. Rui Hou</a>, <a href="https://heartever.github.io/">Prof. Wenhao Wang</a></div>
-        </div>
-        <div class="edu-date">2024 – now</div>
-      </div>
-      <div class="edu-row">
-        <img class="edu-logo" src="images/iie-logo.png" alt="IIE">
-        <div class="edu-body">
-          <div class="deg">M.Eng, Cyberspace Security</div>
-          <div class="detail">University of Chinese Academy of Sciences, Institute of Information Engineering</div>
-          <div class="detail">Advisor: Prof. Wenhao Wang · GPA 3.83 / 4.00</div>
-        </div>
-        <div class="edu-date">2022 – 2024</div>
-      </div>
-      <div class="edu-row">
-        <img class="edu-logo" src="images/ucas-logo.jpg" alt="UCAS">
-        <div class="edu-body">
-          <div class="deg">B.Eng, Cyberspace Security</div>
-          <div class="detail">University of Chinese Academy of Sciences</div>
-          <div class="detail">Advisor: Prof. Wenhao Wang, Prof. Dongdai Lin · GPA 3.70 / 4.00 (Top 30%)</div>
-        </div>
-        <div class="edu-date">2018 – 2022</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══════ Work experience ═══════ -->
-  <section id="work-experience" aria-labelledby="work-experience-heading">
-    <h2 id="work-experience-heading">Work Experience</h2>
-    <div class="work-head">
-      <h3>jinghua.security</h3>
-      <span class="work-date"><time datetime="2026-10">Oct 2026</time> – <time datetime="2026-11">mid-Nov 2026</time></span>
-    </div>
-    <div class="work-role">Confidential Computing Intern</div>
-    <p class="work-detail">Adapted guest images for Kata Containers-based confidential containers and validated deployment in Kubernetes, including boot-time integrity checks and tamper-rejection tests.</p>
-    <p class="work-detail">Integrated Alibaba Cloud KMS with KBS for application credential provisioning, secret retrieval, and vTKM-backed credential protection. Verified recovery across service restarts and token renewal.</p>
-  </section>
-
-  <!-- ═══════ Teaching ═══════ -->
-  <section>
-    <h2>Teaching</h2>
-    <div class="card">
-      <div class="card-row">
-        <span class="t">Teaching Assistant, Digital Circuits</span>
-        <span class="d">Fall 2025</span>
-      </div>
-      <div class="sub">Undergraduate course, School of Cyber Science and Technology, University of Chinese Academy of Sciences</div>
-    </div>
-  </section>
-
-  <!-- ═══════ Research ═══════ -->
+  <!-- ═══════ Research Projects ═══════ -->
   <section id="research">
-    <h2>Research Projects</h2>
+    <div class="sec-head">
+      <h2>Research Projects</h2>
+      <span class="sec-kicker">Systems · TEE · AI Infra</span>
+    </div>
 
-    <div class="proj">
+    <div class="proj flagship">
       <div class="proj-head">
         <span class="name">NACRE: Native Confidential Containers on RISC-V</span>
-        <span class="date">2025.5 – present</span>
+        <span class="right-meta">
+          <span class="status-pill">Under Review · Top Systems Venue</span>
+          <span class="date">2025.5 – present</span>
+        </span>
       </div>
-      <div class="proj-meta">
-        Role: system design &amp; implementation &nbsp;|&nbsp; C · OpenSBI · Linux Kernel · runc · QEMU · Spike · Chipyard · Medium BOOM v3 · FireSim &nbsp;|&nbsp;
-        <a href="https://github.com/NaTiveCoCo" title="GitHub"><i class="fab fa-github"></i> code</a> &nbsp;|&nbsp;
-        <a href="https://arxiv.org/abs/2609.03849" title="arXiv:2609.03849"><i class="far fa-file-pdf"></i> preprint (earlier QEMU prototype)</a> &nbsp;|&nbsp; Medium BOOM v3 / FPGA implementation completed; manuscript in submission &nbsp;|&nbsp;
-        <a href="cv/nacre_poster_ccf_nss_2026.pdf" title="Poster at CCF-NSS 2026"><i class="far fa-image"></i> poster (CCF-NSS 2026)</a>
+      <div class="proj-bar">
+        <span class="proj-stack">Role: system design &amp; implementation · C · OpenSBI · Linux 6.12 · runc · QEMU · Spike · Chipyard · Medium BOOM v3 · FireSim</span>
+        <div class="proj-links">
+          <a href="https://github.com/NaTiveCoCo" title="GitHub"><i class="fab fa-github"></i> code</a>
+          <a href="https://arxiv.org/abs/2609.03849" title="arXiv:2609.03849 (earlier QEMU prototype)"><i class="far fa-file-pdf"></i> preprint (QEMU)</a>
+          <a href="cv/nacre_poster_ccf_nss_2026.pdf" title="Poster at CCF-NSS 2026"><i class="far fa-image"></i> poster (CCF-NSS'26)</a>
+        </div>
       </div>
+
+      <div class="metrics-grid" aria-label="Key evaluation highlights">
+        <div class="metric-box">
+          <div class="metric-val">94%–99.5%</div>
+          <div class="metric-lbl">Native perf on compute &amp; memory workloads</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">83%–98%</div>
+          <div class="metric-lbl">Native throughput on Nginx / Memcached / Netperf</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">&lt; 1.5%</div>
+          <div class="metric-lbl">Anon memory overhead at 128 containers</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">&le; 3.3% / &gt; 90%</div>
+          <div class="metric-lbl">BOOM core area / LTP syscall compatibility</div>
+        </div>
+      </div>
+
       <ul>
         <li><strong>Problem:</strong> Protect container memory and execution state from an untrusted host kernel while preserving lightweight startup and native Linux process and memory-management semantics, avoiding the guest-kernel footprint of VM-based isolation.</li>
-        <li><strong>Approach:</strong> Built a RISC-V hardware-software container protection system using PMP, a physical-page bitmap, and targeted MMU extensions. Integrated Linux, OpenSBI, and the container runtime so protected containers remain ordinary processes with native scheduling and dynamic memory allocation.</li>
-        <li><strong>My contribution:</strong> Independently developed the Spike/QEMU prototypes and core software stack: custom ISA modeling, OpenSBI integration, Linux page-allocation, page-fault and RSS-accounting changes, and runc integration. The linked preprint describes the earlier QEMU prototype.</li>
-        <li><strong>Hardware implementation:</strong> Independently completed all subsequent RTL modifications and hardware-software integration on <strong>Medium BOOM v3</strong>, including Spike/QEMU-to-RTL semantic alignment and FireSim evaluation on Alveo U280. <a href="https://github.com/msuadOf">Yifan Bai</a> set up the initial hardware model with Agent Mode and the FireSim environment.</li>
-        <li><strong>Performance:</strong> Under <strong>1% runtime overhead</strong> on the evaluated <code>llama.cpp</code> inference and GAPBS graph workloads relative to native execution; Memcached sustains <strong>88%–93% of native throughput</strong> across the tested value sizes and client counts.</li>
-        <li><strong>Scaling:</strong> Evaluated 1–128 concurrent containers on a 4 GiB host with 16 MiB private working sets per container; additional anonymous memory overhead is <strong>1.17%–1.44%</strong> relative to ordinary containers.</li>
-        <li><strong>Recognition:</strong> Received the <strong>Outstanding Poster Award at CCF-NSS 2026</strong> (优秀海报奖); award certificate available.</li>
+        <li><strong>Approach:</strong> Built a RISC-V hardware-software co-design combining a hardware-isolated, same-privilege service mediator with domain-tagged TLB isolation, physical-page access control, and hardware-enforced byte-granular temporary I/O grants. Routine service delegation avoids higher-privilege traps, page-table switches, TLB flushes, and bounce-buffer copies while keeping protected containers as ordinary Linux processes with native scheduling and dynamic memory management.</li>
+        <li><strong>My contribution:</strong> Independently developed the Spike/QEMU prototypes and core software stack (~15K LoC software TCB across OpenSBI firmware and the mediator; ~5K LoC Linux 6.12 kernel hooks for page allocation, page-fault handling, COW, and RSS accounting; minimal <code>runc</code> integration). The linked preprint describes the earlier QEMU prototype.</li>
+        <li><strong>Hardware implementation:</strong> Independently completed all subsequent RTL modifications and hardware-software integration on <strong>Medium BOOM v3</strong> (<strong>&le; 3.3%</strong> core area overhead), including Spike/QEMU-to-RTL semantic alignment and cycle-accurate FireSim evaluation on Alveo U280. <a href="https://github.com/msuadOf">Yifan Bai</a> set up the initial hardware model with Agent Mode and the FireSim environment.</li>
+        <li><strong>Performance:</strong> Retains <strong>94%–99.5% of native performance</strong> across five compute- and memory-bound workloads (under 1% overhead on <code>llama.cpp</code> inference and GAPBS PageRank), <strong>83%–98% of native throughput</strong> across Nginx, Memcached, and Netperf, and ~90% of native bandwidth on bulk pipe and Unix-socket transfers.</li>
+        <li><strong>Scaling &amp; Compatibility:</strong> Evaluated 1–128 concurrent containers (16 MiB private working set each) on a 4 GiB host with <strong>&lt; 1.5% additional anonymous memory overhead</strong> (1.17%–1.44%) and within 1.5% <code>runc</code> lifecycle overhead; passes <strong>&gt; 90%</strong> of Linux Test Project (LTP) syscall compatibility tests.</li>
+        <li><strong>Recognition:</strong> Received the <strong>Outstanding Poster Award at CCF-NSS 2026</strong> (优秀海报奖); first-author manuscript currently under review at a top systems venue.</li>
       </ul>
     </div>
 
     <div class="proj">
       <div class="proj-head">
         <span class="name">LLM Side-Channel Attack on KV Cache</span>
-        <span class="date">2024.6 – 2025.4</span>
+        <span class="right-meta">
+          <span class="status-pill published">TIFS'25</span>
+          <span class="date">2024.6 – 2025.4</span>
+        </span>
       </div>
-      <div class="proj-meta">
-        Role: co-lead &nbsp;|&nbsp; Python · SGLang · GPT-Cache · LLaMAFactory &nbsp;|&nbsp;
-        <a href="https://github.com/Maxppddcsz/llm-sidechannel" title="GitHub"><i class="fab fa-github"></i> code</a> &nbsp;|&nbsp;
-        <a href="https://arxiv.org/pdf/2409.20002" title="arXiv"><i class="far fa-file-pdf"></i> arXiv</a> &nbsp;|&nbsp;
-        <a href="https://sites.google.com/view/early-bird-catches-the-leak" title="Demo"><i class="fas fa-globe"></i> demo</a> &nbsp;|&nbsp;
-        <a href="https://github.com/sgl-project/sglang/issues/1504" title="SGLang #1504"><i class="fas fa-bug"></i> SGLang #1504</a>
+      <div class="proj-bar">
+        <span class="proj-stack">Role: co-lead · Python · SGLang · GPT-Cache · LLaMAFactory</span>
+        <div class="proj-links">
+          <a href="https://github.com/Maxppddcsz/llm-sidechannel" title="GitHub"><i class="fab fa-github"></i> code</a>
+          <a href="https://arxiv.org/pdf/2409.20002" title="arXiv"><i class="far fa-file-pdf"></i> arXiv</a>
+          <a href="https://sites.google.com/view/early-bird-catches-the-leak" title="Demo"><i class="fas fa-globe"></i> demo</a>
+          <a href="https://github.com/sgl-project/sglang/issues/1504" title="SGLang #1504"><i class="fas fa-bug"></i> SGLang #1504</a>
+        </div>
       </div>
       <ul>
         <li><strong>Problem:</strong> KV cache reuse in LLM serving systems creates a timing side channel — TTFT reductions reveal victim prompt overlap. Found exploitable in SGLang (prefix sharing) and GPT-Cache (semantic similarity).</li>
@@ -675,12 +957,17 @@
     <div class="proj">
       <div class="proj-head">
         <span class="name">NestedSGX: Nested Enclaves in Confidential VMs</span>
-        <span class="date">2023.7 – 2024.5</span>
+        <span class="right-meta">
+          <span class="status-pill published">NDSS'25</span>
+          <span class="date">2023.7 – 2024.5</span>
+        </span>
       </div>
-      <div class="proj-meta">
-        Role: co-lead &nbsp;|&nbsp; Rust · C · Python · Linux Kernel Module · Qemu · AMD SEV-SNP &nbsp;|&nbsp;
-        <a href="https://github.com/NestedSGX/" title="GitHub"><i class="fab fa-github"></i> code</a> &nbsp;|&nbsp;
-        <a href="https://www.ndss-symposium.org/wp-content/uploads/2025-385-paper.pdf" title="NDSS'25 paper"><i class="far fa-file-pdf"></i> paper</a>
+      <div class="proj-bar">
+        <span class="proj-stack">Role: co-lead · Rust · C · Python · Linux Kernel Module · QEMU · AMD SEV-SNP</span>
+        <div class="proj-links">
+          <a href="https://github.com/NestedSGX/" title="GitHub"><i class="fab fa-github"></i> code</a>
+          <a href="https://www.ndss-symposium.org/wp-content/uploads/2025-385-paper.pdf" title="NDSS'25 paper"><i class="far fa-file-pdf"></i> paper</a>
+        </div>
       </div>
       <ul>
         <li><strong>Problem:</strong> Confidential VMs face a large TCB in the guest OS. No existing mechanism to establish trusted enclaves inside a CVM while keeping the guest OS out of the TCB.</li>
@@ -694,48 +981,189 @@
 
   <!-- ═══════ Publications ═══════ -->
   <section id="publications">
-    <h2>Publications</h2>
-    <div class="pub">
-      <div class="title">The Early Bird Catches the Leak: Unveiling Timing Side Channels in LLM Serving Systems</div>
-      <div class="authors"><span class="me">Linke Song</span>, Zixuan Pang (equal contribution), Wenhao Wang*, Zihao Wang, XiaoFeng Wang, Hongbo Chen, Wei Song, Yier Jin, Dan Meng, Rui Hou</div>
-      <div class="venue">TIFS 2025 <span class="badge">J.1</span> <a href="https://arxiv.org/pdf/2409.20002" title="PDF"><i class="far fa-file-pdf"></i></a></div>
+    <div class="sec-head">
+      <h2>Publications</h2>
+      <span class="sec-kicker">S=Submission · J=Journal · C=Conference</span>
     </div>
+
     <div class="pub">
-      <div class="title">The Road to Trust: Building Enclaves within Confidential VMs</div>
-      <div class="authors">Wenhao Wang, <span class="me">Linke Song</span> (first student author), Benshan Mei, Shuang Liu, Shijun Zhao, Shoumeng Yan*, XiaoFeng Wang, Dan Meng, Rui Hou</div>
-      <div class="venue">NDSS 2025 <span class="badge">C.1</span> <a href="https://www.ndss-symposium.org/wp-content/uploads/2025-385-paper.pdf" title="PDF"><i class="far fa-file-pdf"></i></a></div>
+      <div class="pub-id submission">[S.1]</div>
+      <div>
+        <div class="title">NACRE: Native Confidential Containers on RISC-V</div>
+        <div class="authors"><span class="me">Linke Song</span> (first author), et al.</div>
+        <div class="venue">
+          <em>Under review at a top systems venue</em>
+          <span class="badge review">Under Review</span>
+        </div>
+      </div>
     </div>
+
     <div class="pub">
-      <div class="title">NACRE: Native Confidential Containers on RISC-V</div>
-      <div class="authors"><span class="me">Linke Song</span>, Wenhao Wang*, Weijie Liu, Rui Hou</div>
-      <div class="venue">Poster, 1st CCF Conference on Network and System Security (CCF-NSS 2026), Hangzhou, China <span class="badge">Outstanding Poster Award · 优秀海报奖</span> <a href="cv/nacre_poster_ccf_nss_2026.pdf" title="Poster PDF"><i class="far fa-file-pdf"></i></a></div>
+      <div class="pub-id">[J.1]</div>
+      <div>
+        <div class="title">The Early Bird Catches the Leak: Unveiling Timing Side Channels in LLM Serving Systems</div>
+        <div class="authors"><span class="me">Linke Song</span>, Zixuan Pang (equal contribution), Wenhao Wang*, Zihao Wang, XiaoFeng Wang, Hongbo Chen, Wei Song, Yier Jin, Dan Meng, Rui Hou</div>
+        <div class="venue">
+          <em>IEEE TIFS 2025</em>
+          <span class="badge">CCF-A</span>
+          <a class="pdf-link" href="https://arxiv.org/pdf/2409.20002" title="PDF"><i class="far fa-file-pdf"></i> PDF</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pub">
+      <div class="pub-id">[C.1]</div>
+      <div>
+        <div class="title">The Road to Trust: Building Enclaves within Confidential VMs</div>
+        <div class="authors">Wenhao Wang, <span class="me">Linke Song</span> (first student author), Benshan Mei, Shuang Liu, Shijun Zhao, Shoumeng Yan*, XiaoFeng Wang, Dan Meng, Rui Hou</div>
+        <div class="venue">
+          <em>NDSS 2025</em>
+          <span class="badge">CCF-A</span>
+          <a class="pdf-link" href="https://www.ndss-symposium.org/wp-content/uploads/2025-385-paper.pdf" title="PDF"><i class="far fa-file-pdf"></i> PDF</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pub">
+      <div class="pub-id">[Poster]</div>
+      <div>
+        <div class="title">NACRE: Native Confidential Containers on RISC-V</div>
+        <div class="authors"><span class="me">Linke Song</span>, Wenhao Wang*, Weijie Liu, Rui Hou</div>
+        <div class="venue">
+          <em>1st CCF Conference on Network and System Security (CCF-NSS 2026), Hangzhou, China</em>
+          <span class="badge award">Outstanding Poster Award · 优秀海报奖</span>
+          <a class="pdf-link" href="cv/nacre_poster_ccf_nss_2026.pdf" title="Poster PDF"><i class="far fa-file-pdf"></i> Poster</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ Work Experience ═══════ -->
+  <section id="work-experience" aria-labelledby="work-experience-heading">
+    <div class="sec-head">
+      <h2 id="work-experience-heading">Work Experience</h2>
+      <span class="sec-kicker">Industry</span>
+    </div>
+    <div class="exp-row">
+      <div class="exp-body">
+        <div class="row-head">
+          <span class="row-title">jinghua.security</span>
+          <span class="row-date"><time datetime="2026-10">Oct 2026</time> – <time datetime="2026-11">mid-Nov 2026</time></span>
+        </div>
+        <div class="row-sub">Confidential Computing Intern</div>
+        <ul class="exp-bullets">
+          <li>Adapted guest images for Kata Containers-based confidential containers and validated deployment in Kubernetes, including boot-time integrity checks and tamper-rejection tests.</li>
+          <li>Integrated Alibaba Cloud KMS with KBS for application credential provisioning, secret retrieval, and vTKM-backed credential protection. Verified recovery across service restarts and token renewal.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ Education ═══════ -->
+  <section id="education">
+    <div class="sec-head">
+      <h2>Education</h2>
+      <span class="sec-kicker">UCAS · IIE</span>
+    </div>
+    <div class="edu-list">
+      <div class="edu-row">
+        <img class="edu-logo" src="images/iie-logo.png" alt="IIE">
+        <div class="edu-body">
+          <div class="row-head">
+            <span class="row-title">PhD, Computer Systems Organization</span>
+            <span class="row-date">2024 – now</span>
+          </div>
+          <div class="row-sub">University of Chinese Academy of Sciences, Institute of Information Engineering</div>
+          <div class="detail">Transferred from master's track · Advisors: <a href="http://hourui-arch.net/">Prof. Rui Hou</a>, <a href="https://heartever.github.io/">Prof. Wenhao Wang</a></div>
+        </div>
+      </div>
+      <div class="edu-row">
+        <img class="edu-logo" src="images/iie-logo.png" alt="IIE">
+        <div class="edu-body">
+          <div class="row-head">
+            <span class="row-title">M.Eng, Cyberspace Security</span>
+            <span class="row-date">2022 – 2024</span>
+          </div>
+          <div class="row-sub">University of Chinese Academy of Sciences, Institute of Information Engineering</div>
+          <div class="detail">Advisor: Prof. Wenhao Wang · GPA 3.83 / 4.00</div>
+        </div>
+      </div>
+      <div class="edu-row">
+        <img class="edu-logo" src="images/ucas-logo.jpg" alt="UCAS">
+        <div class="edu-body">
+          <div class="row-head">
+            <span class="row-title">B.Eng, Cyberspace Security</span>
+            <span class="row-date">2018 – 2022</span>
+          </div>
+          <div class="row-sub">University of Chinese Academy of Sciences</div>
+          <div class="detail">Advisors: Prof. Wenhao Wang, Prof. Dongdai Lin · GPA 3.70 / 4.00 (Top 30%)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ Teaching ═══════ -->
+  <section id="teaching">
+    <div class="sec-head">
+      <h2>Teaching</h2>
+      <span class="sec-kicker">Coursework</span>
+    </div>
+    <div class="exp-row">
+      <div class="exp-body">
+        <div class="row-head">
+          <span class="row-title">Teaching Assistant, Digital Circuits</span>
+          <span class="row-date">Fall 2025</span>
+        </div>
+        <div class="detail">Undergraduate course, School of Cyber Science and Technology, University of Chinese Academy of Sciences</div>
+      </div>
     </div>
   </section>
 
   <!-- ═══════ Skills ═══════ -->
-  <section>
-    <h2>Skills</h2>
-    <div class="skill-group">
-      <span class="label">Languages</span>
-      <span class="val">C, Rust, Python</span>
+  <section id="skills">
+    <div class="sec-head">
+      <h2>Skills</h2>
+      <span class="sec-kicker">Stack</span>
     </div>
-    <div class="skill-group">
-      <span class="label">Tools</span>
-      <span class="val">Git, Docker, QEMU, Spike, OpenSBI, Linux Kernel</span>
-    </div>
-    <div class="skill-group">
-      <span class="label">Areas</span>
-      <span class="val">Trusted Execution Environments, Operating Systems, Virtualization, Container</span>
-    </div>
-    <div class="skill-group">
-      <span class="label">Architectures</span>
-      <span class="val">x86, RISC-V</span>
+    <div class="skills-grid">
+      <div class="skill-label">Languages</div>
+      <div class="skill-tags">
+        <span class="skill-tag">C</span>
+        <span class="skill-tag">Rust</span>
+        <span class="skill-tag">Python</span>
+      </div>
+
+      <div class="skill-label">Tools &amp; Systems</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Linux Kernel</span>
+        <span class="skill-tag">OpenSBI</span>
+        <span class="skill-tag">Docker</span>
+        <span class="skill-tag">runc</span>
+        <span class="skill-tag">QEMU</span>
+        <span class="skill-tag">Spike</span>
+        <span class="skill-tag">FireSim</span>
+        <span class="skill-tag">Git</span>
+      </div>
+
+      <div class="skill-label">Areas</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Trusted Execution Environments</span>
+        <span class="skill-tag">Operating Systems</span>
+        <span class="skill-tag">Virtualization</span>
+        <span class="skill-tag">Containers &amp; Sandboxing</span>
+      </div>
+
+      <div class="skill-label">Architectures</div>
+      <div class="skill-tags">
+        <span class="skill-tag">x86</span>
+        <span class="skill-tag">RISC-V</span>
+      </div>
     </div>
   </section>
 
   <footer>
-    Linke Song · 2026<br>
-    <span class="credit">Built with curiosity, maintained with care.</span>
+    <span>© 2026 Linke Song</span>
+    <span>Built with curiosity, maintained with care.</span>
   </footer>
 
 </div>
