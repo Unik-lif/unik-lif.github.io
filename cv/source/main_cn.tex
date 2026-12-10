@@ -170,7 +170,7 @@
 \section{\textbf{个人介绍}}
 \vspace{1mm}
 \small{
-中国科学院大学 / 信息工程研究所计算机系统方向博士研究生，工作涉及硬件 ISA、固件、Linux 内核与用户态。代表性工作包括 NACRE 原生机密容器，已完成 Medium BOOM v3 / FPGA 原型与全栈评测，一作论文正在系统方向顶级会议投稿；NestedSGX，在机密虚拟机内构建嵌套 Enclave，发表于 NDSS'25；LLM KV Cache 侧信道攻击，负责 GPU 噪声缓解、攻击设计与实现，TPR 达 \textbf{99\%}，发表于 TIFS'25。研究方向包括 OS 级隔离、虚拟化、沙盒、TEE、可扩展机密计算及 LLM Agent 基础设施。期望获得 Agent 系统、Agent 容器/沙盒管理、KV Cache 基础设施方向的实习机会。
+中国科学院大学 / 信息工程研究所计算机系统方向博士研究生，工作涉及硬件 ISA、固件、Linux 内核与用户态。代表性工作包括 NACRE 原生机密容器，已完成 Medium BOOM v3 / FPGA 原型与全栈评测，一作论文在投；NestedSGX，在机密虚拟机内构建嵌套 Enclave，发表于 NDSS'25；LLM KV Cache 侧信道攻击，负责 GPU 噪声缓解、攻击设计与实现，TPR 达 \textbf{99\%}，发表于 TIFS'25。研究方向包括 OS 级隔离、虚拟化、沙盒、TEE、可扩展机密计算及 LLM Agent 基础设施。期望获得 Agent 系统、Agent 容器/沙盒管理、KV Cache 基础设施方向的实习机会。
 }
 \vspace{-2mm}
 
@@ -219,7 +219,7 @@
 \resumeProject
   {NACRE：RISC-V 原生机密容器}
   {工具: C, Linux 6.12, OpenSBI, runc, QEMU, Spike, BOOM/FireSim}
-  {2025年5月 -- 2026年12月（顶级系统会议在投）}
+  {2025年5月 -- 2026年12月（在投）}
   {\href{https://github.com/NaTiveCoCo}{\textcolor{darkblue}{\faGithub}~代码} | \href{https://arxiv.org/abs/2609.03849}{\textcolor{darkblue}{\faFilePdf}~预印本} | \href{https://unik-lif.github.io/cv/nacre_poster_ccf_nss_2026.pdf}{\textcolor{darkblue}{\faImage}~海报}}
 \resumeItemListStart
   \item \textbf{问题：}面向不可信宿主内核保护容器内存与执行状态，同时保留轻量启动、原生 Linux 进程与内存管理语义，避免虚拟机隔离引入的 Guest 内核开销。
@@ -228,7 +228,7 @@
   \item \textbf{硬件实现：}独立完成 \textbf{Medium BOOM v3} 上后续全部 RTL 修改、软硬件集成（核面积增幅 $\le$\textbf{3.3\%}）及 Spike/QEMU-RTL 语义对齐，并在 Alveo U280 上完成 FireSim 周期精确评测。\href{https://github.com/msuadOf}{Yifan Bai} 搭建含 Agent Mode 编程模型的初始硬件模型与 FireSim 环境。
   \item \textbf{性能：}5 项计算与内存负载保持原生性能的 \textbf{94\%--99.5\%}（\texttt{llama.cpp} 推理与 GAPBS 开销低于 \textbf{1\%}）；Nginx、Memcached 与 Netperf 保持原生吞吐量的 \textbf{83\%--98\%}；pipe/Unix socket 批量传输保持约 \textbf{90\%} 原生带宽。
   \item \textbf{扩展性与兼容性：}4~GiB 宿主上 1--128 并发容器（每容器 16~MiB 工作集）匿名内存额外开销 $<$\textbf{1.5\%}（1.17\%--1.44\%），\texttt{runc} 生命周期开销在 1.5\% 内；通过 $>$\textbf{90\%} 的 LTP 系统调用兼容性测试。
-  \item \textbf{认可：}获 \textbf{CCF-NSS 2026 优秀海报奖}；一作论文正在系统方向顶级会议投稿。
+  \item \textbf{认可：}获 \textbf{CCF-NSS 2026 优秀海报奖}；一作论文在投。
 \resumeItemListEnd
 
 \newpage
@@ -270,7 +270,7 @@
 
 \textbf{Linke Song} (first author), et al.
 
-\textit{系统方向顶级会议在投}
+\textit{在投}
 
 \item[\textbf{[J.1]}] The Early Bird Catches the Leak: Unveiling Timing Side Channels in LLM Serving Systems.
 
