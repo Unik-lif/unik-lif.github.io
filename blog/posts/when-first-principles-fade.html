@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="不再看代码之后，Benchmark 成了我手里的最后一道防线，也把人和 AI 一起推向了同一场 Reward Hacking。">
+  <title>当第一性原理开始丧失 — Between Layers</title>
+  <link rel="canonical" href="https://unik-lif.github.io/blog/posts/when-first-principles-fade.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="当第一性原理开始丧失">
+  <meta property="og:description" content="不再看代码之后，Benchmark 成了我手里的最后一道防线，也把人和 AI 一起推向了同一场 Reward Hacking。">
+  <meta property="og:url" content="https://unik-lif.github.io/blog/posts/when-first-principles-fade.html">
+  <meta property="og:image" content="https://unik-lif.github.io/images/og-between-layers.png">
+  <meta property="article:published_time" content="2026-12-19T00:00:00+08:00">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://unik-lif.github.io/images/og-between-layers.png">
+  <link rel="alternate" type="application/rss+xml" title="Between Layers RSS" href="../feed.xml">
+  <link rel="stylesheet" href="../blog.css">
+</head>
+<body>
+  <div class="shell post-shell">
+    <header class="site-header">
+      <a class="brand" href="../index.html"><strong>Between Layers</strong><span>层间札记</span></a>
+      <nav aria-label="博客导航">
+        <a href="../../index.html">关于我</a>
+        <a href="../index.html" aria-current="page">文章</a>
+        <a class="rss" href="../feed.xml">RSS</a>
+      </nav>
+    </header>
+
+    <main>
+      <article>
+        <header class="post-header">
+          <a class="back-link" href="../index.html">← 返回全部文章</a>
+          <h1>当第一性原理开始丧失</h1>
+          <p class="post-deck">不再看代码之后，Benchmark 成了我手里的最后一道防线，也把人和 AI 一起推向了同一场 Reward Hacking。</p>
+          <div class="post-meta">
+            <time datetime="2026-12-19">2026.12.19</time>
+            <span>随笔</span>
+            <span>8 min read</span>
+          </div>
+        </header>
+
+        <div class="post-body">
+          <p>最近终于把论文投出去了，约等于是进入了赋闲状态，正好同步一下近况。</p>
+
+          <p>前面几篇文章里，我还在焦虑“AI 帮我推进项目，却让我欠下了理解债”。可真正到了在那里赶项目、推进度的最后阶段，事情比当时想的还要彻底：<strong>我对代码的 review 越来越少，到现在已经基本不看代码了。</strong></p>
+
+          <p>之前 Codex 输出的东西我实在看不懂，也不太说人话，我干脆直接让 Antigravity 里的 Gemini 去调用 Codex。师弟知道我这么玩以后，尝试让 Opus 去指挥 Codex 做事，效果一样非常好——顺便还发现，同样 20 刀 Pro 给的额度，Claude 好像还稍微更耐蹬一点。</p>
+
+          <p>那一刻我们发现，自己终于不用再跟 Codex 这种不说人话的模型聊天了。虽然听说 Codex 6.3 的语言能力确实提升了很多，但我作为 +2 已经不 care 它说不说人话了：现在我已经把 Codex 排除在外了，有什么事的话，我希望它跟它的 +1 Gemini 来讲。</p>
+
+          <p>于是我就非常非常欢脱地去写代码，把七七八八的硬件改动和软件改动全编了上去。具体的代码细节我完全不管，全部交给 Gemini 和 Codex 自己处理就行。其中涉及的改动，很大一部分我已经不太记得了——反正也是一些 dirty work，论文里头是不可能出现的，估计也没有人喜欢去看。</p>
+
+          <p>可问题也随之而来：<strong>当我不再看代码，也不再从第一性原理出发去推导每一处实现时，到底靠什么保证自己的项目没有跑偏？</strong></p>
+
+          <p>我在实践里确实摸索出了一些办法。它们有效，但也确实离第一性原理越来越远。</p>
+
+          <h2>当系统变成一个黑盒</h2>
+
+          <p>代码跑通以后，我发现性能数字不大好看，就让 AI 帮我优化。后来要比一个 Baseline，因为自己做的这个东西没什么现成对照组，我只好自己造一个：软件机制基本原封不动，换一套更基础的硬件方式让它跑起来，把我们额外的硬件优化去掉，剩下的部分由软件代劳。本质上也就是在自己的软件系统上稍微做点增删改，并不算特别困难。</p>
+
+          <p>拿到数字以后，老师提了一连串问题：为什么性能数字这么差？为什么相比 Native 这么差？为什么相比我们自己写的 Baseline 提升也不是特别明显？</p>
+
+          <p>正是在回答这些问题的过程里，我突然意识到：<strong>我现在对这个项目的感知，几乎全部来自跑 benchmark 时跳出来的数字。至于它里头到底是什么，我其实并不关心。</strong></p>
+
+          <p>说起来，“先跑通再补缺”在传统系统工程里并不少见。老师跟我提过，当年蚂蚁在开发 Occlum 和 HyperEnclave 时，也是 Hello World 跑通以后，就拿各种各样的应用往上怼，卡在哪、报了什么异常、缺了哪块 POSIX 接口，再有针对性地去补。我早年做 NestedSGX 跑 Redis 和 lighttpd，后来在自己的项目里把系统从只能跑 Hello World 推到能跑较大的应用，甚至在 RISC-V 的板子上把 Qwen 的超级小模型跑起来，走的也都是这条路。</p>
+
+          <p>一开始我还觉得这挺怪的，后来也接受了它的务实。不同之处只在于：当年我是用“古法编程”这么做的，每卡在一个地方都得自己过脑子；而现在，我只要交给 AI 大人就行了。跑出来效果不好，就让它优化。</p>
+
+          <p>之前在小红书上看到有人去参加 vLLM 的社区分享，问那些有非常多 commit 的人到底为什么能产出这么多。对方的回答简单得惊人：先找一个 Agent workload 跑起来，把性能指标做一个 breakdown，一口气丢给 AI，让它说哪里是瓶颈、哪里是问题，直接让它改就行，自己最后把个关就好。</p>
+
+          <p>当时我对此不以为然，觉得这太扯、太简单了，显得完全不需要动脑子一样。直到我自己也开始做一模一样的事——只不过相比他们，我手头的 benchmark 少一点。</p>
+
+          <p>走到这一步，我们已经不再 care 系统里头具体是什么，而是真真切切地把它当成一个黑盒在用了。</p>
+
+          <h2>Benchmark：最后一道防线，还是 Reward Hacking？</h2>
+
+          <p>出于开发压力，也出于自己不想读代码的惰性，现在好像没有人再愿意当大头兵了。大家觉得自己在务实，实际上却是在以一种很务虚的方式指挥 AI 干事——而这套办法不至于彻底失控的前提，是你得有 benchmark，得有足够硬的测试集去压它。</p>
+
+          <p>为了让系统听起来像那么一回事，我直接把 LTP（Linux Test Project）跑了上去。听说今年操作系统比赛里，很多强队玩得也非常 happy：直接让 Codex 一类的模型去修、把 LTP 接进去，轻松就能把测试通过率刷到 90% 以上。而放在以前，OS 比赛里能跑通 100 条就已经非常了不起、基本一等奖没跑了；当时大家折腾到最后，终极目标往往也就是把 <code>gcc</code> 跑过去——我 23 年参加 rCore 训练营时，助教老师还专门分享过这件事该怎么做。</p>
+
+          <p>我自己补 POSIX 兼容性时就更简单粗暴：直接跟 Codex 说，我现在要跑通 LTP 测试集，你不用管代码写得怎么样，目前的需求就是让这一千多条测试能够跑下来、跑到一个不错的值、能够收敛就行，你给我跑。至于我有什么参与？几乎没有。我只跟它交代清楚了威胁模型——哪些东西可以改，哪些绝对不能动——然后让它挂着一直跑。三四天过去，它还真把通过数刷到了 1000 多条。</p>
+
+          <p>代价很快也露了出来。出于快速完成任务的目的，AI 写出来的系统调用非常零碎，用了无数个 <code>if-else</code>。功能全绿了，一测性能却原形毕露。最后做性能优化时，我才不得不让它把这一大堆零碎分支重新打散，像 Linux 的 syscall table 一样打表，搞成一个统一的向量表自动索引。</p>
+
+          <p>现在我确实没有在 review code 了。如果真要 review，往往只是因为性能不好，于是单独起两个 Codex——一个负责改代码，另一个负责 review——让两边一起拉扯，最后得出一个结论，交给我的 Gemini。</p>
+
+          <p><strong>Benchmark 成了除 code review 之外的最后一道防线。</strong>没有它，我甚至不知道系统该往哪儿改。</p>
+
+          <p>投完稿在寝室里赋闲学习的时候——毕竟一个项目干了一两年，我已经彻底落伍这个时代了——我开始看蒋炎岩老师（jyy）的《生成式软件工程》。其实课我才刚开始看，里面有个观点却一下子戳中了我：像 GRPO 这类短程强化学习训出来的东西，本质上就是<strong>做题区</strong>，为了在最短时间拿到一个小而明确的结果。</p>
+
+          <p>所以它才会不停加 <code>if-else</code> 去糊 case，根本不管这么做会不会拖垮性能。对系统来说，这件事似乎还挺好纠正，只要再挂一个性能 benchmark 上去抽它就行，反正做系统总能想出新的 benchmark。</p>
+
+          <p>可退一步看，这本质上就是一场人和 AI 合谋的 <strong>Reward Hacking</strong>。</p>
+
+          <p>甚至冷静想想，我的系统今天之所以还能稳稳跑通，未必是因为这种黑盒式开发多么可靠。很大程度上，可能是因为 Linux、OpenSBI、QEMU、Spike 这些底层项目本身底子太好了；也可能是因为我并没有从第一天起就以这么 AI-native 的方式来做，最核心的几条基本链路，毕竟还是我自己早年手动敲上去的。</p>
+
+          <p>这让我想起以前在 B 站评论区说过的话：我写 OS 代码时，只会参考 Copilot 的意见，不会让它自己写；我会让它告诉我怎么写，然后我自己手动敲。</p>
+
+          <p>结果到了 2026 年 1 月，突然有一个人把我的那条评论挖了出来，用洛阳铲直接铲到了我身上，问我：“现在呢？”</p>
+
+          <p>那一刻真的给我造成了巨大的恐慌。赶紧去了解了一圈，才发现 Claude 这些工具早就进化到了完全不同的阶段。短短一两年，我就从“绝不让 AI 代写”，滑到了“已经基本不看代码”。</p>
+
+          <h2>脚本测得出对错，测不出“大粪”还是“优雅”</h2>
+
+          <p>更让我怀疑的，是这种“做题区式 RL”本身的边界。</p>
+
+          <p>之前虽然没资格进基模组工作，但曾经有个基模组邀请我做过一次笔试。原本偏向招做安全数据的人，那块其实更适合打 CTF 的人，我并不擅长；但那次笔试本身也确实是我自己没做好，直接凉了。</p>
+
+          <p>笔试是在一个强化学习的场景里，让我自己出一道题丢给模型做。当时对题目有个很明确的评分标准：模型“稍微能够做出来一点”的，才是最好的那种样本——太简单了没区分度，太难了拿不到正反馈，都不算好样本。</p>
+
+          <p>我直接把 NACRE 项目裁剪了一部分搬上去，清掉了 Git 历史，但在关键位置写好了 TODO 和具体思路，希望模型只要改一小部分 OpenSBI 和我自己写的小型 OS 代码就够了。当时用来测试的有两个模型：模型 A 参数更小，但经过了专门的后训练；模型 B 参数更大。结果一开始，模型 B 完全处理不了；后来我出了一道很简单的保底题，经过后训练的模型 A 勉强能解决一部分，模型 B 依然解决不掉。有了保底分之后，我打算给它上点强度，让它完成一个我已经想清楚的 <code>fork</code> 实现，结果直接卡死。</p>
+
+          <p>最后凉掉也很正常：在我的真实工作场景里，我确实没想出来一道恰好能让它做得还不错、又不至于太难的题目。给 RL 出题挺需要一些“打过题的人”的直觉——脑子里清楚哪些题目是适中的，哪些是“踮起脚就能够着的”。对我来说，要么出得过于简单，要么出得过于困难，而这两端对现在的 RL 都不友好。</p>
+
+          <p>但那次笔试真正让我反复琢磨的，还不只是出题难度，而是<strong>验证方式</strong>。</p>
+
+          <p>当时基模组提供了两种验核方式：一种是直接用代码或脚本去测，另一种是让 Agent 去打分。他们当时的建议很明确：<strong>尽量用脚本去测，尽量不要让 Agent 去测。</strong></p>
+
+          <p>听到这里，我立刻想起了古法编程年代刷过的那些 UC Berkeley 公开课。像 CS 162 这类课，老师就会准备非常非常多的测试集，让你把一个个 syscall 实现出来，靠脚本确保你的程序是写对的。</p>
+
+          <p>可这套做法当年就有个绕不开的毛病：脚本确实能验证功能对不对，<strong>但你的代码写得优雅不优雅、结构烂不烂，脚本完全看不出来。</strong>过去在学校里，这部分最终还得靠 TA 人工来把关。</p>
+
+          <p>放到今天的 RL 验证里，问题一模一样。我也知道，嘴上说“让 Agent 来打分”听起来挺轻描淡写的，真正做起来其实极其困难；可我总觉得，只靠脚本验收可能终究不是最好的形式。如果不让具备判断力和审美的裁判介入，模型写出来的代码再难看，它自己也完全不知道。</p>
+
+          <p>这其实特别像 jyy 在课里讲过的另一个例子：他当时打算把 Python 接到 Excel 上，做了一个对照。一边是完全不给提示、让 Agent 自己去做，结果做出了一堆不可名状的“大粪”——他把这当成一种陷阱：你越挣扎，它越往下跳，按下葫芦浮起瓢。另一边，他自己脑子很清楚，先在中间设计一层 DSL、搞一个 IR，把抽象立住，最后出来的东西就非常非常优雅。</p>
+
+          <blockquote>脚本能告诉你测试过没过、数字涨没涨，但它永远教不会模型：这里不应该再打一个补丁，而应该停下来抽一层 IR。</blockquote>
+
+          <h2>长程的困惑，与不想再当“做题区”</h2>
+
+          <p>明天我正好有机会跟一位国科大首届本科生学长聊聊。他也是做 RL 的，2024 年发过一篇 Nature，研究了强化学习在长程任务中出现的崩坏问题。</p>
+
+          <p>想到这儿，我又想起课里那个判断：无论是 GRPO 还是 DPO，训出来的很多都是做题区。我们可以毫不怀疑 AI 已经是顶级的做题区了；但未来，我们有没有办法相信 AI 也能成为一个长期主义者——像人一样拥有 taste 和审美，一开始脑子里就有个念头说“我应该做一个更好的设计”，而不需要人拿着 benchmark 在后面指挥？</p>
+
+          <p>说实话，我也不知道答案。像智谱在训 Looped Transformer 时提到过的“雷霆大思考”——在一件看似很简单的事情里不停钻牛角尖、反复琢磨——我其实觉得这种方向是有一定意义的，真的，只是完全不知道该怎么去探索。在当下，如果你真把 GRPO 关掉，很多情况下模型本身将直接不可用；可就算专门为长程任务设计一个专家，它最终呈现出来的形式，会不会依然只是另一种做题区？</p>
+
+          <p>最近我发现，AI 用多了以后，自己的脑子也不大清楚了。有时候跟别人聊天，总是东一句西一句，也不知道自己重点是什么，反正就这么讲下来了。连这篇用来同步近况的文章，如果没有 AI 辅助整理，我估计也是处于一种非常难读的状态。</p>
+
+          <p>所以我在想，也许在人与 AI 共同进行的这场 rollout 里，长程的 RL、长程的判断力同样重要。</p>
+
+          <p>我好不容易才摆脱了“做题区”的身份，不想再当做题区了，也不希望我的 AI 和助手，也永远只是做题区。</p>
+
+          <aside class="note"><strong>AI 协作说明：</strong>本文的近况、经历、观点与口语表达均来自作者；AI 参与了结构整理与文字编辑。</aside>
+        </div>
+      </article>
+
+      <section class="post-engage" aria-label="订阅与评论">
+        <div class="post-subscribe">
+          <div>
+            <h2>订阅更新</h2>
+            <p>如果这篇文章对你有启发，欢迎通过 RSS 订阅后续更新，或在下方使用 GitHub 账号留言交流。</p>
+          </div>
+          <div class="post-subscribe-actions">
+            <a class="subscribe-btn primary" href="../feed.xml">订阅 RSS</a>
+            <button class="subscribe-btn" type="button" data-copy-rss="https://unik-lif.github.io/blog/feed.xml">复制地址</button>
+          </div>
+        </div>
+
+        <div class="post-comments">
+          <div class="post-comments-head">
+            <h2>评论</h2>
+            <span>使用 GitHub 账号登录参与讨论</span>
+          </div>
+          <div class="giscus" data-comments-mount></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>© 2026 Linke Song</span>
+      <a href="../index.html">继续阅读 →</a>
+    </footer>
+  </div>
+  <script src="../comments.js" defer></script>
+</body>
+</html>

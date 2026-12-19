@@ -362,6 +362,113 @@ a { color: inherit; }
   line-height: 1.7;
 }
 
+.post-body code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--line-soft);
+  color: var(--ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-size: 0.86em;
+}
+
+/* Subscribe & comments */
+.post-engage {
+  max-width: 680px;
+  padding: 40px 0 64px;
+  border-top: 1px solid var(--line);
+}
+
+.post-subscribe {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 22px;
+  margin-bottom: 42px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.post-subscribe h2,
+.post-comments-head h2 {
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.post-subscribe p {
+  margin-top: 4px;
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.post-subscribe-actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+}
+
+.subscribe-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink-soft);
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 140ms ease, color 140ms ease, background 140ms ease;
+}
+
+.subscribe-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--surface);
+}
+
+.subscribe-btn.primary {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--surface);
+}
+
+.subscribe-btn.primary:hover {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--surface);
+}
+
+.subscribe-btn.copied {
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.post-comments-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.post-comments-head span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.giscus {
+  min-height: 140px;
+}
+
 @media (max-width: 760px) {
   .shell,
   .post-shell { width: min(100% - 36px, 980px); }
@@ -377,6 +484,8 @@ a { color: inherit; }
   .site-footer { flex-direction: column; gap: 4px; }
   .post-header { padding: 54px 0 38px; }
   .post-body { padding-top: 38px; font-size: 16px; }
+  .post-subscribe { flex-direction: column; align-items: flex-start; }
+  .post-comments-head { flex-direction: column; gap: 4px; }
 }
 
 @media (max-width: 480px) {

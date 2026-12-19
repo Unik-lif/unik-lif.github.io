@@ -83,6 +83,27 @@
           <p>但今晚，我也想好好睡觉。</p>
         </div>
       </article>
+
+      <section class="post-engage" aria-label="订阅与评论">
+        <div class="post-subscribe">
+          <div>
+            <h2>订阅更新</h2>
+            <p>如果这篇文章对你有启发，欢迎通过 RSS 订阅后续更新，或在下方使用 GitHub 账号留言交流。</p>
+          </div>
+          <div class="post-subscribe-actions">
+            <a class="subscribe-btn primary" href="../feed.xml">订阅 RSS</a>
+            <button class="subscribe-btn" type="button" data-copy-rss="https://unik-lif.github.io/blog/feed.xml">复制地址</button>
+          </div>
+        </div>
+
+        <div class="post-comments">
+          <div class="post-comments-head">
+            <h2>评论</h2>
+            <span>使用 GitHub 账号登录参与讨论</span>
+          </div>
+          <div class="giscus" data-comments-mount></div>
+        </div>
+      </section>
     </main>
 
     <footer class="site-footer">
@@ -90,5 +111,6 @@
       <a href="../index.html">继续阅读 →</a>
     </footer>
   </div>
+  <script src="../comments.js" defer></script>
 </body>
 </html>
