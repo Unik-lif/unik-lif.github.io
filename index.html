@@ -33,15 +33,16 @@
     --brass: #a87b40;
     --brass-soft: #f7f0e2;
 
-    /* Baroque Harpsichord (inverted keyboard: ebony naturals, ivory accidentals) */
-    --ebony: #1c1916;
-    --ebony-key: #24201c;
-    --ebony-hover: #2f2923;
-    --ebony-seam: #110f0d;
-    --ivory: #f4eee1;
-    --ivory-shade: #d9ceb8;
-    --ivory-text: #ede5d6;
-    --ivory-muted: #aba190;
+    /* Modern Piano palette (warm ivory naturals, matte ebony accidentals) */
+    --piano-frame: #d8d0c0;
+    --piano-wood: #4a3b2c;
+    --piano-head: #faf6ee;
+    --piano-seam: #ded7c8;
+    --key-white: #fffdf8;
+    --key-white-hover: #f6eedf;
+    --key-black-top: #342e29;
+    --key-black-mid: #221e1b;
+    --key-black-bot: #151210;
 
     --serif: Georgia, "Times New Roman", "Noto Serif SC", serif;
     --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans SC", sans-serif;
@@ -160,36 +161,34 @@
     align-items: start;
   }
 
-  /* ── Left Sticky Card: Inverted Baroque Harpsichord ── */
+  /* ── Left Sticky Card: Modern Piano Keyboard Card ── */
   .harpsichord {
     position: sticky;
     top: 28px;
-    background: var(--ebony);
-    color: var(--ivory-text);
+    background: var(--surface);
+    color: var(--ink);
     border-radius: 10px;
-    border: 1px solid #352d25;
-    box-shadow:
-      0 14px 36px rgba(30, 27, 24, 0.12),
-      inset 0 1px 0 rgba(212, 168, 98, 0.22);
+    border: 1px solid var(--piano-frame);
+    border-top: 3px solid var(--piano-wood);
+    box-shadow: 0 10px 30px rgba(30, 27, 24, 0.06);
     overflow: hidden;
   }
 
-  /* Nameboard (top wooden fascia above keys) */
+  /* Top fallboard / profile header */
   .hc-nameboard {
-    padding: 24px 22px 20px;
-    background:
-      linear-gradient(180deg, #25201b 0%, #1c1916 100%);
-    border-bottom: 2px solid rgba(176, 131, 68, 0.45);
+    padding: 22px 20px 18px;
+    background: linear-gradient(180deg, var(--piano-head) 0%, #f5efe3 100%);
+    border-bottom: 1px solid var(--piano-frame);
     position: relative;
   }
   .hc-nameboard::after {
     content: "";
     position: absolute;
-    left: 16px;
-    right: 16px;
-    bottom: 5px;
-    height: 1px;
-    background: rgba(176, 131, 68, 0.22);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: linear-gradient(90deg, rgba(168, 123, 64, 0.55), rgba(168, 123, 64, 0.15));
   }
   .hc-identity {
     display: flex;
@@ -203,59 +202,58 @@
     object-fit: cover;
     object-position: 50% 15%;
     flex-shrink: 0;
-    border: 1.5px solid rgba(196, 154, 92, 0.65);
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    border: 2px solid var(--surface);
+    box-shadow: 0 0 0 1px rgba(168, 123, 64, 0.4), 0 4px 12px rgba(30, 27, 24, 0.1);
   }
   .hc-nameboard h1 {
     font-family: var(--serif);
     font-size: 21px;
-    font-weight: 500;
+    font-weight: 600;
     line-height: 1.2;
     letter-spacing: -0.015em;
-    color: var(--ivory);
+    color: var(--ink);
   }
   .hc-role {
     margin-top: 3px;
     font-size: 12px;
-    color: var(--ivory-muted);
+    color: var(--ink-soft);
     line-height: 1.45;
   }
   .hc-affil {
-    margin-top: 13px;
+    margin-top: 12px;
     font-size: 12px;
-    color: #9e9485;
+    color: var(--muted);
     line-height: 1.55;
   }
   .hc-motif {
-    margin-top: 10px;
+    margin-top: 9px;
     display: inline-flex;
     align-items: center;
-    gap: 7px;
+    gap: 6px;
     font-family: var(--serif);
     font-size: 11px;
     font-style: italic;
-    color: #c9a268;
+    color: var(--brass);
     letter-spacing: 0.02em;
   }
   .hc-motif::before {
     content: "♪";
     font-style: normal;
     font-size: 12px;
-    opacity: 0.85;
   }
 
-  /* Inverted Keyboard Bed (7 ebony naturals + 5 protruding ivory accidentals in 2+3 pattern) */
+  /* Modern Piano Keyboard Bed (7 white natural keys + 5 matte ebony black keys in 2+3 pattern) */
   .hc-keyboard {
     position: relative;
-    background: var(--ebony-seam);
-    padding: 2px 0;
+    background: var(--piano-seam);
+    padding: 1px 0;
   }
 
   .hc-naturals {
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 1px;
   }
 
   .hc-key {
@@ -263,21 +261,19 @@
     align-items: center;
     justify-content: space-between;
     height: 46px;
-    padding: 0 18px 0 92px;
+    padding: 0 18px 0 88px;
     text-decoration: none;
-    color: var(--ivory-text);
-    background: linear-gradient(90deg, #1b1815 0%, #26211c 48%, #211d19 100%);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 246, 230, 0.05),
-      inset 0 -1px 0 rgba(0, 0, 0, 0.55);
+    color: var(--ink);
+    background: linear-gradient(90deg, #f7f3ea 0%, var(--key-white) 38%, #fcfaf4 100%);
+    box-shadow: inset 0 -1px 0 rgba(168, 152, 128, 0.12);
     font-size: 13px;
-    font-weight: 450;
+    font-weight: 500;
     transition: background 140ms ease, padding-left 140ms ease, color 140ms ease;
   }
   .hc-key:hover {
-    background: linear-gradient(90deg, #241f1a 0%, #342c24 55%, #2b251f 100%);
-    padding-left: 96px;
-    color: #ffffff;
+    background: linear-gradient(90deg, #efe5d3 0%, var(--key-white-hover) 55%, #f9f3e7 100%);
+    padding-left: 92px;
+    color: var(--dusk);
   }
   .hc-key .k-left {
     display: inline-flex;
@@ -288,70 +284,69 @@
     width: 14px;
     text-align: center;
     font-size: 12.5px;
-    color: #c49c62;
-    opacity: 0.85;
+    color: var(--brass);
   }
   .hc-key .k-note {
     font-family: var(--serif);
     font-size: 11px;
     font-style: italic;
-    color: #7c7366;
+    color: #b0a798;
     transition: color 140ms ease;
   }
   .hc-key:hover .k-note {
-    color: #d4aa6a;
+    color: var(--brass);
   }
 
-  /* 5 raised ivory accidental keys on the left spine (authentic 2 + 3 harpsichord grouping) */
+  /* 5 raised matte-ebony black keys on the left spine (authentic 2 + 3 octave grouping) */
   .hc-accidentals {
     position: absolute;
     top: 0;
     left: 0;
-    width: 74px;
+    width: 72px;
     height: 100%;
     pointer-events: none;
   }
   .hc-sharp {
     position: absolute;
     left: 0;
-    width: 72px;
-    height: 26px;
+    width: 68px;
+    height: 25px;
     border-radius: 0 3px 3px 0;
-    background: linear-gradient(180deg, #faf5ea 0%, var(--ivory) 55%, #e6dcc7 100%);
-    border-top: 1px solid #fffdf7;
-    border-right: 3px solid var(--ivory-shade);
-    border-bottom: 2px solid #c3b59b;
+    background: linear-gradient(180deg, var(--key-black-top) 0%, var(--key-black-mid) 58%, var(--key-black-bot) 100%);
+    border-top: 1px solid #49423b;
+    border-right: 3px solid #12100e;
+    border-bottom: 2px solid #0b0a09;
     box-shadow:
-      0 3px 7px rgba(0, 0, 0, 0.55),
-      inset -4px 0 6px rgba(156, 128, 86, 0.14);
+      0 3px 6px rgba(30, 27, 24, 0.28),
+      inset -4px 0 5px rgba(255, 255, 255, 0.05);
   }
-  /* Subtle Flemish harpsichord ivory scoring line */
+  /* Subtle key-top sheen */
   .hc-sharp::after {
     content: "";
     position: absolute;
-    right: 7px;
-    top: 5px;
-    bottom: 5px;
-    width: 1px;
-    background: rgba(130, 110, 82, 0.28);
+    left: 0;
+    right: 6px;
+    top: 3px;
+    height: 1px;
+    background: rgba(255, 248, 236, 0.14);
   }
-  /* Group of 2 (C♯, D♯) and Group of 3 (F♯, G♯, A♯); 46px key + 2px gap = 48px pitch */
-  .hc-sharp.s1 { top: 36px; }
-  .hc-sharp.s2 { top: 84px; }
-  .hc-sharp.s3 { top: 180px; }
-  .hc-sharp.s4 { top: 228px; }
-  .hc-sharp.s5 { top: 276px; }
+  /* Group of 2 (C♯, D♯) and Group of 3 (F♯, G♯, A♯); 46px key + 1px gap = 47px pitch */
+  .hc-sharp.s1 { top: 35px; }
+  .hc-sharp.s2 { top: 82px; }
+  .hc-sharp.s3 { top: 176px; }
+  .hc-sharp.s4 { top: 223px; }
+  .hc-sharp.s5 { top: 270px; }
 
   /* Lower cheekboard footer */
   .hc-foot {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 13px 18px;
-    background: #171412;
-    border-top: 1px solid rgba(176, 131, 68, 0.25);
+    padding: 12px 18px;
+    background: var(--piano-head);
+    border-top: 1px solid var(--piano-frame);
     font-size: 11.5px;
-    color: var(--ivory-muted);
+    color: var(--muted);
   }
   .hc-foot-links {
     display: inline-flex;
@@ -359,11 +354,11 @@
     gap: 10px;
   }
   .hc-foot a {
-    color: var(--ivory-muted);
+    color: var(--ink-soft);
     text-decoration: none;
     transition: color 140ms ease;
   }
-  .hc-foot a:hover { color: #d6ad6e; }
+  .hc-foot a:hover { color: var(--dusk); }
 
   /* ── Right Main Column ── */
   .main-col section {
@@ -581,15 +576,15 @@
     .site-nav .monogram span { display: none; }
     .dusk-vista { margin: 12px 0 24px; }
     .dusk-caption { font-size: 10.5px; }
-    .hc-key { height: 42px; padding: 0 16px 0 84px; }
-    .hc-key:hover { padding-left: 88px; }
-    .hc-sharp { width: 64px; height: 24px; }
-    /* 42px + 2px gap = 44px pitch */
-    .hc-sharp.s1 { top: 33px; }
-    .hc-sharp.s2 { top: 77px; }
-    .hc-sharp.s3 { top: 165px; }
-    .hc-sharp.s4 { top: 209px; }
-    .hc-sharp.s5 { top: 253px; }
+    .hc-key { height: 42px; padding: 0 16px 0 80px; }
+    .hc-key:hover { padding-left: 84px; }
+    .hc-sharp { width: 62px; height: 23px; }
+    /* 42px + 1px gap = 43px pitch */
+    .hc-sharp.s1 { top: 32px; }
+    .hc-sharp.s2 { top: 75px; }
+    .hc-sharp.s3 { top: 161px; }
+    .hc-sharp.s4 { top: 204px; }
+    .hc-sharp.s5 { top: 247px; }
     .note-list li { flex-direction: column; gap: 2px; }
     footer { flex-direction: column; align-items: flex-start; }
   }
