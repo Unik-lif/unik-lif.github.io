@@ -1,5 +1,8 @@
 (() => {
-  const BASE_URL = (document.currentScript && document.currentScript.src) || window.location.href;
+  const SCRIPT_EL =
+    document.currentScript ||
+    Array.from(document.scripts).find((s) => s.src && s.src.includes("gramophone.js"));
+  const BASE_URL = (SCRIPT_EL && SCRIPT_EL.src) || `${window.location.origin}/`;
   const resolveAsset = (rel) => new URL(rel, BASE_URL).href;
 
   const TRACKS = [
@@ -308,8 +311,24 @@
 
     const state = loadState();
     const audio = new Audio();
-    audio.preload = "metadata";
+    audio.preload = "auto";
     audio.volume = 0;
+
+    let pendingSeek = state.time > 0 ? state.time : null;
+    function applyPendingSeek() {
+      if (pendingSeek === null || audio.readyState < 1) return;
+      try {
+        if (Number.isFinite(audio.duration) && audio.duration > 1) {
+          audio.currentTime = Math.min(pendingSeek, audio.duration - 0.5);
+          barEl.style.width = `${(audio.currentTime / audio.duration) * 100}%`;
+        } else {
+          audio.currentTime = pendingSeek;
+        }
+      } catch {
+        // Ignore seek errors on unbuffered streams
+      }
+      pendingSeek = null;
+    }
 
     let fadeTimer = null;
     function fadeVolume(to, ms = 650) {
@@ -444,10 +463,9 @@
 
     async function startPlay(fromUserGesture) {
       try {
-        if (state.time > 0 && audio.currentTime === 0) {
-          audio.currentTime = state.time;
-        }
+        applyPendingSeek();
         await audio.play();
+        applyPendingSeek();
         fadeVolume(TARGET_VOLUME, fromUserGesture ? 420 : 850);
         state.playing = true;
         saveState(state);
@@ -471,6 +489,7 @@
     function switchTrack(delta, autoPlay = true) {
       state.trackIndex = (state.trackIndex + delta + TRACKS.length) % TRACKS.length;
       state.time = 0;
+      pendingSeek = null;
       barEl.style.width = "0%";
       audio.pause();
       audio.volume = 0;
@@ -525,12 +544,8 @@
       }
     });
 
-    audio.addEventListener("loadedmetadata", () => {
-      if (state.time > 0 && state.time < audio.duration) {
-        audio.currentTime = state.time;
-        barEl.style.width = `${(state.time / audio.duration) * 100}%`;
-      }
-    });
+    audio.addEventListener("loadedmetadata", applyPendingSeek);
+    audio.addEventListener("canplay", applyPendingSeek);
 
     function persistProgress() {
       state.time = audio.currentTime || state.time;
