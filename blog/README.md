@@ -14,4 +14,4 @@
 
 ## 评论与 RSS
 
-文章页底部的 RSS 订阅条与评论区由 `comments.js` 统一挂载（基于 GitHub Discussions 的 giscus，映射方式为 `pathname`）。新文章从 `posts/_template.html` 复制即可自动带上，无需重复配置。
+文章页底部的 RSS 订阅条与评论区由 `comments.js` 统一挂载（基于 GitHub Discussions 的 giscus，映射方式为 `pathname`），右下角留声机播放器由根目录的 `gramophone.js` 提供并跨页同步播放进度。新文章从 `posts/_template.html` 复制即可自动带上，无需重复配置。

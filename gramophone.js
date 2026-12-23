@@ -1,32 +1,35 @@
 (() => {
+  const BASE_URL = (document.currentScript && document.currentScript.src) || window.location.href;
+  const resolveAsset = (rel) => new URL(rel, BASE_URL).href;
+
   const TRACKS = [
     {
       title: "Fugue in G minor",
       meta: "Bach · BWV 861",
       short: "BWV 861",
       credit: "J. S. Bach — Fugue No. 16 in G minor, BWV 861 (Kimiko Ishizaka, CC0)",
-      src: "audio/bach-fugue-g-minor-bwv861.mp3",
+      src: resolveAsset("audio/bach-fugue-g-minor-bwv861.mp3"),
     },
     {
       title: "Winter · I. Allegro",
       meta: "Vivaldi · RV 297",
       short: "RV 297 · I",
       credit: "Antonio Vivaldi — Winter, I. Allegro non molto, RV 297 (John Harrison, CC BY-SA 4.0)",
-      src: "audio/vivaldi-winter-1-allegro.mp3",
+      src: resolveAsset("audio/vivaldi-winter-1-allegro.mp3"),
     },
     {
       title: "Winter · II. Largo",
       meta: "Vivaldi · RV 297",
       short: "RV 297 · II",
       credit: "Antonio Vivaldi — Winter, II. Largo, RV 297 (John Harrison, CC BY-SA 4.0)",
-      src: "audio/vivaldi-winter-2-largo.mp3",
+      src: resolveAsset("audio/vivaldi-winter-2-largo.mp3"),
     },
     {
       title: "Winter · III. Allegro",
       meta: "Vivaldi · RV 297",
       short: "RV 297 · III",
       credit: "Antonio Vivaldi — Winter, III. Allegro, RV 297 (John Harrison, CC BY-SA 4.0)",
-      src: "audio/vivaldi-winter-3-allegro.mp3",
+      src: resolveAsset("audio/vivaldi-winter-3-allegro.mp3"),
     },
   ];
 
